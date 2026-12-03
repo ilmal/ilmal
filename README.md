@@ -1,10 +1,4 @@
  [![GitHub Streak](https://github-readme-streak-stats.herokuapp.com?user=ilmal&theme=dark&hide_border=true)](https://git.io/streak-stats) 
-
-### Projects
-
-- **[agents](https://github.com/ilmal/agents)** · [agents.ilmal.se](https://agents.ilmal.se) — Claude agents in throwaway Kubernetes pods that can't reach past their job.
-- **[skills-view](https://github.com/ilmal/skills-view)** · [skills-view.ilmal.se](https://skills-view.ilmal.se) — see what a Claude Code skills library actually costs and does.
-
 <!--
 **ilmal/ilmal** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
  
