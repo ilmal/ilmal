@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nils Malmberg - systems, infra, and products</title>
+  <meta name="description" content="Nils Malmberg is a KTH computer science student who builds production systems: a Go tmux fleet controller, sandboxed Claude agents on Kubernetes, a Rust skills explorer, and an offline-first gym tracker.">
+  <meta name="author" content="Nils Malmberg">
+  <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nils Malmberg - systems, infra, and products">
+  <meta property="og:description" content="KTH computer science student building production systems across Go, Rust, TypeScript and a self-run Kubernetes fleet.">
+  <meta property="og:image" content="https://ilmal.se/assets/rep-hero.webp">
+  <meta property="og:url" content="https://ilmal.se/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nils Malmberg",
+    "jobTitle": "Computer Science Student",
+    "url": "https://ilmal.se",
+    "email": "mailto:nils@ilmal.se",
+    "sameAs": ["https://github.com/ilmal"],
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "KTH Royal Institute of Technology" },
+    "knowsAbout": ["Kubernetes", "Go", "Rust", "TypeScript", "Python", "Distributed systems", "Privacy-preserving systems"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Nils Malmberg, home">
+        <span class="brand-mark">NM</span>
+        <span class="brand-name">Nils Malmberg</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle colour theme" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="ic-sun"><circle cx="12" cy="12" r="4.2"/><g stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"/></g></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="ic-moon"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">KTH · computer science</p>
+          <h1>I build systems that<br>run in production.</h1>
+          <p class="lede">I ship the full stack myself: Go and Rust backends, self-run Kubernetes,
+            and the products on top. The work below is live, not a portfolio mock.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#work">See the work</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <figure class="hero-shot">
+          <img src="assets/rep-hero.webp" width="1600" height="867" alt="Rep gym tracker shown across app screens: today, streak, exercise guide, and a live set." fetchpriority="high">
+        </figure>
+      </div>
+      <div class="wrap hero-meta">
+        <ul>
+          <li><b>Go</b> fleet orchestration</li>
+          <li><b>Rust</b> sandboxed agents</li>
+          <li><b>TypeScript</b> products</li>
+          <li><b>Kubernetes</b> self-hosted</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2>Selected work</h2>
+          <p>A handful of things I designed, built and keep running. Each links to the source or the live site.</p>
+        </header>
+
+        <!-- Feature 1: dtc (text-led, terminal motif) -->
+        <article class="feature feature--split" data-reveal>
+          <div class="feature-copy">
+            <div class="tags"><span class="tag">Go</span><span class="tag">tmux</span><span class="tag">fleet</span></div>
+            <h3>dtc - distributed tmux controller</h3>
+            <p>One dashboard for every tmux session across a whole fleet of machines. Sessions from any host
+              show up everywhere with name, host, attached state, activity and a live preview. Attach with a
+              single keystroke from wherever you are.</p>
+            <p class="feature-note">Go binary with a hub, per-machine agent and a terminal-native dashboard.</p>
+            <a class="link-arrow" href="https://github.com/ilmal/distrobuted-tmux-controller" target="_blank" rel="noopener">View source</a>
+          </div>
+          <div class="feature-visual feature-visual--term" aria-hidden="true">
+            <div class="term">
+              <div class="term-bar"><span></span><span></span><span></span><em>dtc</em></div>
+              <pre class="term-body"><span class="t-dim">$</span> dtc
+<span class="t-head">HOST        SESSION        ATT  AGE   </span>
+<span class="t-row">cn1</span>         <span class="t-acc">build</span>          ●    2h
+<span class="t-row">cn1</span>         <span class="t-acc">logs</span>           ●    14m
+<span class="t-row">main</span>        <span class="t-acc">work</span>           ●    3d
+<span class="t-row">laptop</span>      <span class="t-acc">scratch</span>        ○    41s
+<span class="t-dim">→ attach: dtc build</span></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 2: rep (image-led) -->
+        <article class="feature feature--split feature--reverse" data-reveal>
+          <div class="feature-copy">
+            <div class="tags"><span class="tag">TypeScript</span><span class="tag">PWA</span><span class="tag">offline-first</span></div>
+            <h3>Rep - a gym tracker that thinks in weeks</h3>
+            <p>Most trackers ask you to follow a calendar. Rep asks one question: did you train enough this
+              week? It builds each session from your gym's equipment and your recent history, works with no
+              signal in a basement gym, and installs to your home screen.</p>
+            <p class="feature-note">Ships an MCP server so an AI coach can plan and adjust the next session.</p>
+            <a class="link-arrow" href="https://rep.ilmal.se" target="_blank" rel="noopener">Open the app</a>
+          </div>
+          <div class="feature-visual feature-visual--phones">
+            <img src="assets/rep-today.webp" width="1170" height="2532" alt="Rep today screen with weekly streak and next session." loading="lazy">
+            <img src="assets/rep-plan.webp" width="1170" height="2532" alt="Rep planner screen showing the built session and exercise picks." loading="lazy">
+          </div>
+        </article>
+
+        <!-- Feature 3: agents (image/logo-led) -->
+        <article class="feature feature--split" data-reveal>
+          <div class="feature-copy">
+            <div class="tags"><span class="tag">Rust</span><span class="tag">Kubernetes</span><span class="tag">security</span></div>
+            <h3>agents - sandboxed by default</h3>
+            <p>Claude agents that can't reach past their job. Each agent runs in a throwaway Kubernetes pod
+              with only what its template grants. Every spawn and every risky tool call is checked twice:
+              once by a deterministic policy, once by a model judge, with a hash-chained audit trail.</p>
+            <p class="feature-note">Per-template grants, two-layer policy enforcement, tamper-evident logs.</p>
+            <a class="link-arrow" href="https://agents.ilmal.se" target="_blank" rel="noopener">Read the write-up</a>
+          </div>
+          <div class="feature-visual feature-visual--panel">
+            <img class="agent-logo" src="assets/agents-logo.svg" width="88" height="88" alt="">
+            <ul class="checks">
+              <li><span>1</span> Throwaway pod per agent</li>
+              <li><span>2</span> Deterministic policy check</li>
+              <li><span>3</span> Model judge check</li>
+              <li><span>4</span> Hash-chained audit</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Feature 4: skills-view (image-led) -->
+        <article class="feature feature--split feature--reverse" data-reveal>
+          <div class="feature-copy">
+            <div class="tags"><span class="tag">Rust</span><span class="tag">SSR</span><span class="tag">tooling</span></div>
+            <h3>skills-view - see what your agents know</h3>
+            <p>A workspace over a Claude Code skills folder. It maps which entries are tasks and which are
+              knowledge, what the always-on listing costs in context, and replays how real sessions walked
+              through it. Everything reads local files and transcripts; nothing leaves the machine.</p>
+            <p class="feature-note">Rust server rendering every page, plus a linter for the skills repo itself.</p>
+            <a class="link-arrow" href="https://skills-view.ilmal.se/demo" target="_blank" rel="noopener">Try the live demo</a>
+          </div>
+          <div class="feature-visual feature-visual--wide">
+            <img src="assets/skills-map.webp" width="1440" height="860" alt="skills-view map: skills as squares, knowledge as circles, cross-links as dashed lines." loading="lazy">
+          </div>
+        </article>
+
+        <!-- More work grid -->
+        <div class="more">
+          <h3 class="more-head">More on GitHub</h3>
+          <div class="more-grid" data-reveal>
+            <a class="card" href="https://github.com/ilmal/lockdown" target="_blank" rel="noopener">
+              <div class="card-top"><span class="dot dot-python" aria-hidden="true"></span><span class="card-lang">Python</span></div>
+              <h4>lockdown</h4>
+              <p>A laptop that checks it's still you in front of it. Presence and impostor checks, plus a phone button that locks or powers it off over Tailscale. No cloud.</p>
+            </a>
+            <a class="card" href="https://github.com/ilmal/browser-agent" target="_blank" rel="noopener">
+              <div class="card-top"><span class="dot dot-python" aria-hidden="true"></span><span class="card-lang">Python</span></div>
+              <h4>browser-agent</h4>
+              <p>Drives real sites with Playwright, escalates to an LLM for unexpected modals, and hands control to you over noVNC on captchas and 2FA.</p>
+            </a>
+            <a class="card" href="https://github.com/ilmal/smart-home" target="_blank" rel="noopener">
+              <div class="card-top"><span class="dot dot-js" aria-hidden="true"></span><span class="card-lang">JavaScript</span></div>
+              <h4>smart-home</h4>
+              <p>Home automation actions tying sensors, schedules and devices together into one small control surface.</p>
+            </a>
+            <a class="card" href="https://github.com/ilmal?tab=repositories" target="_blank" rel="noopener">
+              <div class="card-top"><span class="dot dot-all" aria-hidden="true"></span><span class="card-lang">40+ public repos</span></div>
+              <h4>Everything else</h4>
+              <p>Course projects, scrapers, small tools and experiments. The full list lives on GitHub.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="section section--tint" id="stack">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2>How I work</h2>
+          <p>I'm most useful end to end: designing the system, writing the backend, and shipping the interface it needs.</p>
+        </header>
+        <div class="stack-grid" data-reveal>
+          <div class="stack-col">
+            <h3>Backend &amp; systems</h3>
+            <ul>
+              <li><b>Go</b> services, CLI and orchestration daemons</li>
+              <li><b>Rust</b> servers, sandboxed runners, tooling</li>
+              <li><b>Python</b> pipelines, scraping, automation</li>
+              <li>Postgres, Redis, queues, eventing</li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3>Infrastructure</h3>
+            <ul>
+              <li><b>Kubernetes</b> on my own hardware, from manifests up</li>
+              <li>Cloudflare DNS, tunnels and edge rules</li>
+              <li>Containers, registries and CI on self-hosted runners</li>
+              <li>Backups, monitoring, uptime alerting</li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3>Product &amp; frontend</h3>
+            <ul>
+              <li><b>TypeScript</b> SPAs and progressive web apps</li>
+              <li>Offline-first data and sync</li>
+              <li>Design systems built to hold up in real use</li>
+              <li>Rust server-side rendering when SEO matters</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="wrap about">
+        <div class="about-copy" data-reveal>
+          <h2>About</h2>
+          <p>I'm Nils Malmberg, a computer science student at KTH in Stockholm. Most of what I know I learned
+            by running the whole thing myself: a small fleet of servers, a self-hosted Kubernetes cluster, and
+            the products that sit on top of it.</p>
+          <p>I like problems where correctness is non-negotiable, privacy actually matters, and the system has
+            to keep working when I'm not watching it. That shows up in the projects here: fleet-wide tmux,
+            sandboxed agents with audit trails, and a tracker that works with no signal.</p>
+          <p>When I'm not shipping, I'm at the gym, usually following the same weekly plan Rep builds for me.</p>
+        </div>
+        <aside class="about-side" data-reveal>
+          <figure class="about-photo">
+            <img src="assets/avatar.webp" width="460" height="460" alt="Portrait of Nils Malmberg." loading="lazy">
+          </figure>
+          <dl class="facts">
+            <div><dt>Studying</dt><dd>Computer Science, KTH</dd></div>
+            <div><dt>Focus</dt><dd>Systems &amp; infrastructure</dd></div>
+            <div><dt>Based in</dt><dd>Stockholm, Sweden</dd></div>
+            <div><dt>Languages</dt><dd>English, Swedish</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--contact" id="contact">
+      <div class="wrap contact">
+        <h2>Let's build something</h2>
+        <p>Open to interesting work, collaborations and hard problems. The fastest way to reach me is email.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:nils@ilmal.se">nils@ilmal.se</a>
+          <a class="btn btn-ghost" href="https://github.com/ilmal" target="_blank" rel="noopener">github.com/ilmal</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Nils Malmberg</p>
+      <p class="footer-links">
+        <a href="https://github.com/ilmal" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:nils@ilmal.se">Email</a>
+        <a href="#top">Back to top</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
