@@ -5,6 +5,11 @@
 <title>Power off beats wipe — Nils Malmberg</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<meta name="description" content="What I learned building a panic button for my laptop.">
+<meta property="og:title" content="Power off beats wipe — Nils Malmberg">
+<meta property="og:description" content="What I learned building a panic button for my laptop.">
+<meta property="og:url" content="https://ilmal.se/lockdown.dc.html">
+<meta property="og:type" content="article">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0A0A">
@@ -39,17 +44,17 @@ a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
 
 <div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
 <nav aria-label="Main" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; font-size: 15px">
-<a href="Main.dc.html" style="padding: 10px 0; font-weight: 500">Nils Malmberg</a>
+<a data-eid="p1" href="Main.dc.html" style="padding: 10px 0; font-weight: 500">Nils Malmberg</a>
 <div style="display: flex; gap: 24px">
-<a href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">GitHub</a>
-<a href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">Contact</a>
-<a href="About.dc.html" style="padding: 10px 0; color: #8A8A85">About</a>
+<a data-eid="p2" href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">GitHub</a>
+<a data-eid="p3" href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">Contact</a>
+<a data-eid="p4" href="About.dc.html" style="padding: 10px 0; color: #8A8A85">About</a>
 </div>
 </nav>
 <header style="padding: 96px 0 56px; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 15px; color: #75756F">lockdown · Python · Nov 2026</p>
-<h1 style="margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em">Power off beats wipe</h1>
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #8A8A85">What I learned building a panic button for my laptop.</p>
+<p data-eid="p5" style="margin: 0; font-size: 15px; color: #75756F">lockdown · Python · Nov 2026</p>
+<h1 data-eid="p6" style="margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em">Power off beats wipe</h1>
+<p data-eid="p7" style="margin: 0; font-size: 20px; line-height: 1.55; color: #8A8A85">What I learned building a panic button for my laptop.</p>
 </header>
 </div>
 
@@ -63,15 +68,15 @@ a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
 <svg role="img" aria-label="From Phone button to Powered off" class="dg-arrow {{acl.phone-off}}" width="8" height="79" viewBox="0 0 8 79" preserveAspectRatio="none" style="position: absolute; left: 732px; top: 104px; width: 8px; height: 79px; overflow: visible; fill: none; stroke: {{ac.phone-off}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-31" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 75" marker-end="url(#dc-arrow-head-filled-31)"></path></svg>
 <svg aria-hidden="true" class="dg-arrow {{acl.asl-off}}" width="276" height="8" viewBox="0 0 276 8" preserveAspectRatio="none" style="position: absolute; left: 460px; top: 362px; width: 276px; height: 8px; overflow: visible; fill: none; stroke: {{ac.asl-off}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 276 4"></path></svg>
 <svg role="img" aria-label="From Asleep to Powered off, hibernate" class="dg-arrow {{acl.asl-off}}" width="8" height="109" viewBox="0 0 8 109" preserveAspectRatio="none" style="position: absolute; left: 732px; top: 257px; width: 8px; height: 109px; overflow: visible; fill: none; stroke: {{ac.asl-off}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-32" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 109 L 4 4" marker-end="url(#dc-arrow-head-filled-32)"></path></svg>
-<button type="button" onClick="{{pick.unl}}" class="dg-card {{cls.unl}}" style="position: absolute; left: 16px; top: 184px; width: 160px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.unl}}; border: 1px solid {{bd.unl}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Unlocked</b><br><span style="font-size: 12.5px; color: #8A8A85">you&#x27;re at the desk</span></span></button>
-<button type="button" onClick="{{pick.loc}}" class="dg-card {{cls.loc}}" style="position: absolute; left: 300px; top: 184px; width: 160px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.loc}}; border: 1px solid {{bd.loc}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Locked</b><br><span style="font-size: 12.5px; color: #8A8A85">key still in RAM</span></span></button>
-<button type="button" onClick="{{pick.asl}}" class="dg-card {{cls.asl}}" style="position: absolute; left: 300px; top: 330px; width: 160px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.asl}}; border: 1px solid {{bd.asl}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Asleep</b><br><span style="font-size: 12.5px; color: #8A8A85">lid shut · key in RAM</span></span></button>
-<button type="button" onClick="{{pick.off}}" class="dg-card {{cls.off}}" style="position: absolute; left: 656px; top: 184px; width: 160px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.off}}; border: 1px solid {{bd.off}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Powered off</b><br><span style="font-size: 12.5px; color: #8A8A85">key gone · needs passphrase</span></span></button>
-<button type="button" onClick="{{pick.phone}}" class="dg-card {{cls.phone}}" style="position: absolute; left: 656px; top: 40px; width: 160px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.phone}}; border: 1px solid {{bd.phone}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Phone button</b><br><span style="font-size: 12.5px; color: #8A8A85">over Tailscale</span></span></button>
-<div style="position: absolute; left: 198px; top: 192px; width: 80px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">face check</div>
-<div style="position: absolute; left: 392px; top: 284px; width: 60px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">lid shut</div>
-<div style="position: absolute; left: 488px; top: 192px; width: 140px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">panic</div>
-<div style="position: absolute; left: 548px; top: 378px; width: 100px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">hibernate</div>
+<button type="button" onClick="{{pick.unl}}" class="dg-card {{cls.unl}}" style="position: absolute; left: 16px; top: 184px; width: 160px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.unl}}; border: 1px solid {{bd.unl}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p8" style="font-size: 15px; font-weight: 600">Unlocked</b><br><span data-eid="p9" style="font-size: 12.5px; color: #8A8A85">you&#x27;re at the desk</span></span></button>
+<button type="button" onClick="{{pick.loc}}" class="dg-card {{cls.loc}}" style="position: absolute; left: 300px; top: 184px; width: 160px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.loc}}; border: 1px solid {{bd.loc}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p10" style="font-size: 15px; font-weight: 600">Locked</b><br><span data-eid="p11" style="font-size: 12.5px; color: #8A8A85">key still in RAM</span></span></button>
+<button type="button" onClick="{{pick.asl}}" class="dg-card {{cls.asl}}" style="position: absolute; left: 300px; top: 330px; width: 160px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.asl}}; border: 1px solid {{bd.asl}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p12" style="font-size: 15px; font-weight: 600">Asleep</b><br><span data-eid="p13" style="font-size: 12.5px; color: #8A8A85">lid shut · key in RAM</span></span></button>
+<button type="button" onClick="{{pick.off}}" class="dg-card {{cls.off}}" style="position: absolute; left: 656px; top: 184px; width: 160px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.off}}; border: 1px solid {{bd.off}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p14" style="font-size: 15px; font-weight: 600">Powered off</b><br><span data-eid="p15" style="font-size: 12.5px; color: #8A8A85">key gone · needs passphrase</span></span></button>
+<button type="button" onClick="{{pick.phone}}" class="dg-card {{cls.phone}}" style="position: absolute; left: 656px; top: 40px; width: 160px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.phone}}; border: 1px solid {{bd.phone}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p16" style="font-size: 15px; font-weight: 600">Phone button</b><br><span data-eid="p17" style="font-size: 12.5px; color: #8A8A85">over Tailscale</span></span></button>
+<div data-eid="p18" style="position: absolute; left: 198px; top: 192px; width: 80px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">face check</div>
+<div data-eid="p19" style="position: absolute; left: 392px; top: 284px; width: 60px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">lid shut</div>
+<div data-eid="p20" style="position: absolute; left: 488px; top: 192px; width: 140px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">panic</div>
+<div data-eid="p21" style="position: absolute; left: 548px; top: 378px; width: 100px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">hibernate</div>
 </div>
 </div>
 <div style="border-top: 1px solid #1F1F1F; background: #141416; padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 10px">
@@ -82,45 +87,45 @@ a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #75756F; min-width: 36px; text-align: right">{{stepLabel}}</span>
-<button type="button" class="dg-btn" onClick="{{prev}}" aria-label="Previous step">←</button>
+<button data-eid="p22" type="button" class="dg-btn" onClick="{{prev}}" aria-label="Previous step">←</button>
 <sc-for list="{{walks}}" as="wk" hint-placeholder-count="1">
 <button type="button" class="dg-btn {{wk.cls}}" onClick="{{wk.go}}">{{wk.label}}</button>
 </sc-for>
-<button type="button" class="dg-btn" onClick="{{next}}" aria-label="Next step">→</button>
+<button data-eid="p23" type="button" class="dg-btn" onClick="{{next}}" aria-label="Next step">→</button>
 </div>
 </div>
 <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #B5B5AF; max-width: 72ch">{{info.p}}</p>
 </div>
 </div>
-<figcaption style="margin-top: 10px; font-size: 13px; color: #75756F">Click a state, or press play to see what happens when someone takes the laptop.</figcaption>
+<figcaption data-eid="p24" style="margin-top: 10px; font-size: 13px; color: #75756F">Click a state, or press play to see what happens when someone takes the laptop.</figcaption>
 </figure>
 
 <div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
 <article style="padding-top: 72px; display: flex; flex-direction: column; gap: 22px; color: #B5B5AF">
-<h2 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Why I built it</h2>
-<p style="margin: 0">I carry my laptop everywhere, and it has access to everything: the cluster, my repos, my accounts. I wanted two things. If I walk away and forget to lock it, it should lock itself. And if it gets stolen, I want a button on my phone that makes it useless.</p>
+<h2 data-eid="p25" style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Why I built it</h2>
+<p data-eid="p26" style="margin: 0">I carry my laptop everywhere, and it has access to everything: the cluster, my repos, my accounts. I wanted two things. If I walk away and forget to lock it, it should lock itself. And if it gets stolen, I want a button on my phone that makes it useless.</p>
 
-<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">The idea that changed the design</h2>
-<p style="margin: 0">My first plan was a remote "wipe the keys" button. Then I realised the disk is already encrypted. The real question after a theft isn't whether it's encrypted, it's whether the key is still sitting in RAM.</p>
-<p style="margin: 0">A laptop that's powered off is safe: it needs my passphrase. One that's asleep with the lid shut is not. So the most useful thing the phone button can do is simply power the machine off. That's why there's no destructive endpoint at all.</p>
+<h2 data-eid="p27" style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">The idea that changed the design</h2>
+<p data-eid="p28" style="margin: 0">My first plan was a remote "wipe the keys" button. Then I realised the disk is already encrypted. The real question after a theft isn't whether it's encrypted, it's whether the key is still sitting in RAM.</p>
+<p data-eid="p29" style="margin: 0">A laptop that's powered off is safe: it needs my passphrase. One that's asleep with the lid shut is not. So the most useful thing the phone button can do is simply power the machine off. That's why there's no destructive endpoint at all.</p>
 
-<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">How it works</h2>
-<p style="margin: 0">Every few minutes the camera looks for my face. If nobody's there for too long, or someone else is, the screen locks. From my phone, over Tailscale, I can lock it or power it off. It also hibernates after 35 idle minutes, a shut lid, or three failed logins. Everything runs locally: no cloud, no model downloads, no account.</p>
+<h2 data-eid="p30" style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">How it works</h2>
+<p data-eid="p31" style="margin: 0">Every few minutes the camera looks for my face. If nobody's there for too long, or someone else is, the screen locks. From my phone, over Tailscale, I can lock it or power it off. It also hibernates after 35 idle minutes, a shut lid, or three failed logins. Everything runs locally: no cloud, no model downloads, no account.</p>
 
-<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Thoughts</h2>
-<p style="margin: 0">The hardest part wasn't face matching, it was failing safely. A broken camera has to log an error and keep going, never lock me out because the hardware glitched. Writing the threat model down first saved me from building the wrong thing. [Add your own take.]</p>
+<h2 data-eid="p32" style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Thoughts</h2>
+<p data-eid="p33" style="margin: 0">The hardest part wasn't face matching, it was failing safely. A broken camera has to log an error and keep going, never lock me out because the hardware glitched. Writing the threat model down first saved me from building the wrong thing. [Add your own take.]</p>
 </article>
 
 <p style="margin: 48px 0 0; display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
-<a href="https://github.com/ilmal/lockdown" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Source on GitHub ↗</a>
+<a data-eid="p34" href="https://github.com/ilmal/lockdown" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Source on GitHub ↗</a>
 </p>
 
 <a href="Main.dc.html" style="margin-top: 72px; padding: 32px 0 72px; border-top: 1px solid #1F1F1F; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
 <span style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 14px; color: #75756F">Back to</span>
-<span style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em">All projects</span>
+<span data-eid="p35" style="font-size: 14px; color: #75756F">Back to</span>
+<span data-eid="p36" style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em">All projects</span>
 </span>
-<span style="font-size: 22px; color: #75756F" aria-hidden="true">→</span>
+<span data-eid="p37" style="font-size: 22px; color: #75756F" aria-hidden="true">→</span>
 </a>
 </div>
 

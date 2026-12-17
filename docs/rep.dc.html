@@ -5,6 +5,12 @@
 <title>A gym tracker that asks one question — Nils Malmberg</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<meta name="description" content="Rep on four phones: Today, Streak, an exercise guide and a live set">
+<meta property="og:title" content="A gym tracker that asks one question — Nils Malmberg">
+<meta property="og:description" content="Rep on four phones: Today, Streak, an exercise guide and a live set">
+<meta property="og:url" content="https://ilmal.se/rep.dc.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ilmal.se/assets/rep-phones.webp">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0A0A">
@@ -39,17 +45,17 @@ a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
 
 <div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
 <nav aria-label="Main" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; font-size: 15px">
-<a href="Main.dc.html" style="padding: 10px 0; font-weight: 500">Nils Malmberg</a>
+<a data-eid="p1" href="Main.dc.html" style="padding: 10px 0; font-weight: 500">Nils Malmberg</a>
 <div style="display: flex; gap: 24px">
-<a href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">GitHub</a>
-<a href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">Contact</a>
-<a href="About.dc.html" style="padding: 10px 0; color: #8A8A85">About</a>
+<a data-eid="p2" href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">GitHub</a>
+<a data-eid="p3" href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">Contact</a>
+<a data-eid="p4" href="About.dc.html" style="padding: 10px 0; color: #8A8A85">About</a>
 </div>
 </nav>
 <header style="padding: 96px 0 56px; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 15px; color: #75756F">Rep · TypeScript PWA · Dec 2026</p>
-<h1 style="margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em">A gym tracker that asks one question</h1>
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #8A8A85">Did you train enough this week? Everything else in the app follows from that.</p>
+<p data-eid="p5" style="margin: 0; font-size: 15px; color: #75756F">Rep · TypeScript PWA · Dec 2026</p>
+<h1 data-eid="p6" style="margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em">A gym tracker that asks one question</h1>
+<p data-eid="p7" style="margin: 0; font-size: 20px; line-height: 1.55; color: #8A8A85">Did you train enough this week? Everything else in the app follows from that.</p>
 </header>
 </div>
 
@@ -72,15 +78,15 @@ a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
 <svg role="img" aria-label="From On the phone to Sync" class="dg-arrow {{acl.store-sync}}" width="33" height="8" viewBox="0 0 33 8" preserveAspectRatio="none" style="position: absolute; left: 650px; top: 358px; width: 33px; height: 8px; overflow: visible; fill: none; stroke: {{ac.store-sync}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-20" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 29 4" marker-end="url(#dc-arrow-head-filled-20)"></path></svg>
 <svg aria-hidden="true" class="dg-arrow {{acl.store-hist}}" width="399" height="8" viewBox="0 0 399 8" preserveAspectRatio="none" style="position: absolute; left: 101px; top: 358px; width: 399px; height: 8px; overflow: visible; fill: none; stroke: {{ac.store-hist}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 399 4 L 0 4"></path></svg>
 <svg role="img" aria-label="From On the phone back to Recent history" class="dg-arrow {{acl.store-hist}}" width="8" height="37" viewBox="0 0 8 37" preserveAspectRatio="none" style="position: absolute; left: 97px; top: 325px; width: 8px; height: 37px; overflow: visible; fill: none; stroke: {{ac.store-hist}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-21" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 37 L 4 4" marker-end="url(#dc-arrow-head-filled-21)"></path></svg>
-<button type="button" onClick="{{pick.goal}}" class="dg-card {{cls.goal}}" style="position: absolute; left: 16px; top: 40px; width: 170px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.goal}}; border: 1px solid {{bd.goal}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Weekly goal</b><br><span style="font-size: 12.5px; color: #8A8A85">sessions per week</span></span></button>
-<button type="button" onClick="{{pick.gym}}" class="dg-card {{cls.gym}}" style="position: absolute; left: 16px; top: 150px; width: 170px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.gym}}; border: 1px solid {{bd.gym}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Your gym</b><br><span style="font-size: 12.5px; color: #8A8A85">matched by GPS</span></span></button>
-<button type="button" onClick="{{pick.hist}}" class="dg-card {{cls.hist}}" style="position: absolute; left: 16px; top: 260px; width: 170px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.hist}}; border: 1px solid {{bd.hist}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Recent history</b><br><span style="font-size: 12.5px; color: #8A8A85">what you did, how it felt</span></span></button>
-<button type="button" onClick="{{pick.planner}}" class="dg-card {{cls.planner}}" style="position: absolute; left: 248px; top: 128px; width: 196px; height: 108px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.planner}}; border: 1px solid {{bd.planner}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Planner</b><br><span style="font-size: 12.5px; color: #8A8A85">relevance · recency · frequency · coverage</span></span></button>
-<button type="button" onClick="{{pick.session}}" class="dg-card {{cls.session}}" style="position: absolute; left: 500px; top: 150px; width: 150px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.session}}; border: 1px solid {{bd.session}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Today&#x27;s session</b><br><span style="font-size: 12.5px; color: #8A8A85">built for this gym</span></span></button>
-<button type="button" onClick="{{pick.fb}}" class="dg-card {{cls.fb}}" style="position: absolute; left: 684px; top: 150px; width: 132px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.fb}}; border: 1px solid {{bd.fb}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Feedback</b><br><span style="font-size: 12.5px; color: #8A8A85">light · right · heavy</span></span></button>
-<button type="button" onClick="{{pick.store}}" class="dg-card {{cls.store}}" style="position: absolute; left: 500px; top: 330px; width: 150px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.store}}; border: 1px solid {{bd.store}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">On the phone</b><br><span style="font-size: 12.5px; color: #8A8A85">written first</span></span></button>
-<button type="button" onClick="{{pick.sync}}" class="dg-card {{cls.sync}}" style="position: absolute; left: 684px; top: 330px; width: 132px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.sync}}; border: 1px solid {{bd.sync}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Sync</b><br><span style="font-size: 12.5px; color: #8A8A85">when you&#x27;re back online</span></span></button>
-<div style="position: absolute; left: 225px; top: 374px; width: 160px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">next session adjusts</div>
+<button type="button" onClick="{{pick.goal}}" class="dg-card {{cls.goal}}" style="position: absolute; left: 16px; top: 40px; width: 170px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.goal}}; border: 1px solid {{bd.goal}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p8" style="font-size: 15px; font-weight: 600">Weekly goal</b><br><span data-eid="p9" style="font-size: 12.5px; color: #8A8A85">sessions per week</span></span></button>
+<button type="button" onClick="{{pick.gym}}" class="dg-card {{cls.gym}}" style="position: absolute; left: 16px; top: 150px; width: 170px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.gym}}; border: 1px solid {{bd.gym}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p10" style="font-size: 15px; font-weight: 600">Your gym</b><br><span data-eid="p11" style="font-size: 12.5px; color: #8A8A85">matched by GPS</span></span></button>
+<button type="button" onClick="{{pick.hist}}" class="dg-card {{cls.hist}}" style="position: absolute; left: 16px; top: 260px; width: 170px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.hist}}; border: 1px solid {{bd.hist}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p12" style="font-size: 15px; font-weight: 600">Recent history</b><br><span data-eid="p13" style="font-size: 12.5px; color: #8A8A85">what you did, how it felt</span></span></button>
+<button type="button" onClick="{{pick.planner}}" class="dg-card {{cls.planner}}" style="position: absolute; left: 248px; top: 128px; width: 196px; height: 108px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.planner}}; border: 1px solid {{bd.planner}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p14" style="font-size: 15px; font-weight: 600">Planner</b><br><span data-eid="p15" style="font-size: 12.5px; color: #8A8A85">relevance · recency · frequency · coverage</span></span></button>
+<button type="button" onClick="{{pick.session}}" class="dg-card {{cls.session}}" style="position: absolute; left: 500px; top: 150px; width: 150px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.session}}; border: 1px solid {{bd.session}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p16" style="font-size: 15px; font-weight: 600">Today&#x27;s session</b><br><span data-eid="p17" style="font-size: 12.5px; color: #8A8A85">built for this gym</span></span></button>
+<button type="button" onClick="{{pick.fb}}" class="dg-card {{cls.fb}}" style="position: absolute; left: 684px; top: 150px; width: 132px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.fb}}; border: 1px solid {{bd.fb}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p18" style="font-size: 15px; font-weight: 600">Feedback</b><br><span data-eid="p19" style="font-size: 12.5px; color: #8A8A85">light · right · heavy</span></span></button>
+<button type="button" onClick="{{pick.store}}" class="dg-card {{cls.store}}" style="position: absolute; left: 500px; top: 330px; width: 150px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.store}}; border: 1px solid {{bd.store}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p20" style="font-size: 15px; font-weight: 600">On the phone</b><br><span data-eid="p21" style="font-size: 12.5px; color: #8A8A85">written first</span></span></button>
+<button type="button" onClick="{{pick.sync}}" class="dg-card {{cls.sync}}" style="position: absolute; left: 684px; top: 330px; width: 132px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.sync}}; border: 1px solid {{bd.sync}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p22" style="font-size: 15px; font-weight: 600">Sync</b><br><span data-eid="p23" style="font-size: 12.5px; color: #8A8A85">when you&#x27;re back online</span></span></button>
+<div data-eid="p24" style="position: absolute; left: 225px; top: 374px; width: 160px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">next session adjusts</div>
 </div>
 </div>
 <div style="border-top: 1px solid #1F1F1F; background: #141416; padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 10px">
@@ -91,47 +97,47 @@ a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #75756F; min-width: 36px; text-align: right">{{stepLabel}}</span>
-<button type="button" class="dg-btn" onClick="{{prev}}" aria-label="Previous step">←</button>
+<button data-eid="p25" type="button" class="dg-btn" onClick="{{prev}}" aria-label="Previous step">←</button>
 <sc-for list="{{walks}}" as="wk" hint-placeholder-count="1">
 <button type="button" class="dg-btn {{wk.cls}}" onClick="{{wk.go}}">{{wk.label}}</button>
 </sc-for>
-<button type="button" class="dg-btn" onClick="{{next}}" aria-label="Next step">→</button>
+<button data-eid="p26" type="button" class="dg-btn" onClick="{{next}}" aria-label="Next step">→</button>
 </div>
 </div>
 <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #B5B5AF; max-width: 72ch">{{info.p}}</p>
 </div>
 </div>
-<figcaption style="margin-top: 10px; font-size: 13px; color: #75756F">Click a part, or press play to see how one session gets planned.</figcaption>
+<figcaption data-eid="p27" style="margin-top: 10px; font-size: 13px; color: #75756F">Click a part, or press play to see how one session gets planned.</figcaption>
 </figure>
 
 <div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
 <article style="padding-top: 72px; display: flex; flex-direction: column; gap: 22px; color: #B5B5AF">
-<h2 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Why I built it</h2>
-<p style="margin: 0">Every tracker I tried wanted me to follow a calendar. Monday is chest, Wednesday is legs, and the first time life gets in the way the whole plan falls apart. What I actually cared about was simpler: did I train enough this week?</p>
-<p style="margin: 0">There was a practical problem too. My gym is in a basement with no signal, and most apps just spin there.</p>
+<h2 data-eid="p28" style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Why I built it</h2>
+<p data-eid="p29" style="margin: 0">Every tracker I tried wanted me to follow a calendar. Monday is chest, Wednesday is legs, and the first time life gets in the way the whole plan falls apart. What I actually cared about was simpler: did I train enough this week?</p>
+<p data-eid="p30" style="margin: 0">There was a practical problem too. My gym is in a basement with no signal, and most apps just spin there.</p>
 
-<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">How it works</h2>
-<p style="margin: 0">You set a weekly goal. Rep builds each session from the equipment your gym actually has and what you've done recently. It matches your GPS to a gym, and if a rack is taken you swap the exercise in one tap.</p>
-<p style="margin: 0">The planner scores every exercise on relevance, recency, frequency and muscle coverage, and it shows you why something was picked. After each exercise you say whether the weight felt light, right or heavy, and the next session adjusts.</p>
-<p style="margin: 0">Everything is written to the phone first and synced later, so the basement doesn't matter.</p>
+<h2 data-eid="p31" style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">How it works</h2>
+<p data-eid="p32" style="margin: 0">You set a weekly goal. Rep builds each session from the equipment your gym actually has and what you've done recently. It matches your GPS to a gym, and if a rack is taken you swap the exercise in one tap.</p>
+<p data-eid="p33" style="margin: 0">The planner scores every exercise on relevance, recency, frequency and muscle coverage, and it shows you why something was picked. After each exercise you say whether the weight felt light, right or heavy, and the next session adjusts.</p>
+<p data-eid="p34" style="margin: 0">Everything is written to the phone first and synced later, so the basement doesn't matter.</p>
 
-<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Thoughts</h2>
-<p style="margin: 0">Making the planner explain itself mattered more than making it clever. I trust a suggestion I can see the reasoning for. Offline-first was harder than expected, but it's the reason I still use the app every week. [Add what you'd do differently, or what's next, like the AI coach.]</p>
+<h2 data-eid="p35" style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Thoughts</h2>
+<p data-eid="p36" style="margin: 0">Making the planner explain itself mattered more than making it clever. I trust a suggestion I can see the reasoning for. Offline-first was harder than expected, but it's the reason I still use the app every week. [Add what you'd do differently, or what's next, like the AI coach.]</p>
 </article>
 
-<figure style="margin: 56px 0 0"><img src="assets/rep-phones.webp" alt="Rep on four phones: Today, Streak, an exercise guide with video, and a live set" style="display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #1F1F1F"><figcaption style="margin-top: 10px; font-size: 13px; color: #75756F">Today, the streak, an exercise guide and a live set.</figcaption></figure>
+<figure style="margin: 56px 0 0"><img data-eid="i1" src="assets/rep-phones.webp" alt="Rep on four phones: Today, Streak, an exercise guide with video, and a live set" style="display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #1F1F1F"><figcaption data-eid="p37" style="margin-top: 10px; font-size: 13px; color: #75756F">Today, the streak, an exercise guide and a live set.</figcaption></figure>
 
 <p style="margin: 48px 0 0; display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
-<a href="https://rep.ilmal.se/app/" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Open the app ↗</a>
-<a href="https://github.com/ilmal/rep" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Source on GitHub ↗</a>
+<a data-eid="p38" href="https://rep.ilmal.se/app/" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Open the app ↗</a>
+<a data-eid="p39" href="https://github.com/ilmal/rep" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Source on GitHub ↗</a>
 </p>
 
 <a href="dtc.dc.html" style="margin-top: 72px; padding: 32px 0 72px; border-top: 1px solid #1F1F1F; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
 <span style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 14px; color: #75756F">Next</span>
-<span style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em">Too many terminals on too many machines</span>
+<span data-eid="p40" style="font-size: 14px; color: #75756F">Next</span>
+<span data-eid="p41" style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em">Too many terminals on too many machines</span>
 </span>
-<span style="font-size: 22px; color: #75756F" aria-hidden="true">→</span>
+<span data-eid="p42" style="font-size: 22px; color: #75756F" aria-hidden="true">→</span>
 </a>
 </div>
 
