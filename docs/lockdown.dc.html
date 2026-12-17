@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Power off beats wipe — Nils Malmberg</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
+.dg-card{transition:background .25s,border-color .25s,box-shadow .25s,opacity .25s}
+.dg-card:hover{border-color:#5A5A62 !important}
+.dg-card:focus-visible{outline:2px solid #4DAAFC;outline-offset:2px}
+.dg-on{box-shadow:0 0 0 4px rgba(77,170,252,.18);animation:dgpulse 1.8s ease-in-out infinite}
+.dg-deny{box-shadow:0 0 0 4px rgba(255,107,94,.2);animation:dgpulsered 1.8s ease-in-out infinite}
+@keyframes dgpulse{50%{box-shadow:0 0 0 9px rgba(77,170,252,.05)}}
+@keyframes dgpulsered{50%{box-shadow:0 0 0 9px rgba(255,107,94,.06)}}
+.dg-arrow{transition:stroke .25s}
+.dg-flow path{stroke-dasharray:6 6;animation:dgflow .7s linear infinite}
+@keyframes dgflow{to{stroke-dashoffset:-12}}
+.dg-btn{background:#1B1B1F;border:1px solid #2A2A2F;color:#F5F5F4;border-radius:8px;min-height:40px;padding:0 14px;font:500 14px 'Inter Tight',sans-serif;cursor:pointer;white-space:nowrap}
+.dg-btn:hover{border-color:#5A5A62}
+.dg-pri{background:#F5F5F4;border-color:#F5F5F4;color:#0A0A0A}
+.dg-pri:hover{background:#FFFFFF}
+@media (prefers-reduced-motion: reduce){.dg-on,.dg-deny,.dg-flow path{animation:none}}
+</style>
+</helmet>
+<div style="background: #0A0A0A; color: #F5F5F4; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.7; min-height: 100vh">
+
+<div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
+<nav aria-label="Main" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; font-size: 15px">
+<a href="Main.dc.html" style="padding: 10px 0; font-weight: 500">Nils Malmberg</a>
+<div style="display: flex; gap: 24px">
+<a href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">GitHub</a>
+<a href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">Contact</a>
+<a href="About.dc.html" style="padding: 10px 0; color: #8A8A85">About</a>
+</div>
+</nav>
+<header style="padding: 96px 0 56px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 15px; color: #75756F">lockdown · Python · Nov 2026</p>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em">Power off beats wipe</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #8A8A85">What I learned building a panic button for my laptop.</p>
+</header>
+</div>
+
+<figure style="max-width: 880px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<div style="border-radius: 16px; background: #111113; border: 1px solid #1F1F1F; overflow: hidden">
+<div style="overflow-x: auto; padding: 24px 0">
+<div style="position: relative; width: 832px; height: 420px; margin: 0 auto">
+<svg role="img" aria-label="From Unlocked to Locked, face check" class="dg-arrow {{acl.unl-loc}}" width="123" height="8" viewBox="0 0 123 8" preserveAspectRatio="none" style="position: absolute; left: 176px; top: 216px; width: 123px; height: 8px; overflow: visible; fill: none; stroke: {{ac.unl-loc}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-28" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 119 4" marker-end="url(#dc-arrow-head-filled-28)"></path></svg>
+<svg role="img" aria-label="From Locked to Asleep, lid shut" class="dg-arrow {{acl.loc-asl}}" width="8" height="73" viewBox="0 0 8 73" preserveAspectRatio="none" style="position: absolute; left: 376px; top: 256px; width: 8px; height: 73px; overflow: visible; fill: none; stroke: {{ac.loc-asl}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-29" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 69" marker-end="url(#dc-arrow-head-filled-29)"></path></svg>
+<svg role="img" aria-label="From Locked to Powered off, panic" class="dg-arrow {{acl.loc-off}}" width="195" height="8" viewBox="0 0 195 8" preserveAspectRatio="none" style="position: absolute; left: 460px; top: 216px; width: 195px; height: 8px; overflow: visible; fill: none; stroke: {{ac.loc-off}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-30" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 191 4" marker-end="url(#dc-arrow-head-filled-30)"></path></svg>
+<svg role="img" aria-label="From Phone button to Powered off" class="dg-arrow {{acl.phone-off}}" width="8" height="79" viewBox="0 0 8 79" preserveAspectRatio="none" style="position: absolute; left: 732px; top: 104px; width: 8px; height: 79px; overflow: visible; fill: none; stroke: {{ac.phone-off}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-31" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 75" marker-end="url(#dc-arrow-head-filled-31)"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.asl-off}}" width="276" height="8" viewBox="0 0 276 8" preserveAspectRatio="none" style="position: absolute; left: 460px; top: 362px; width: 276px; height: 8px; overflow: visible; fill: none; stroke: {{ac.asl-off}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 276 4"></path></svg>
+<svg role="img" aria-label="From Asleep to Powered off, hibernate" class="dg-arrow {{acl.asl-off}}" width="8" height="109" viewBox="0 0 8 109" preserveAspectRatio="none" style="position: absolute; left: 732px; top: 257px; width: 8px; height: 109px; overflow: visible; fill: none; stroke: {{ac.asl-off}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-32" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 109 L 4 4" marker-end="url(#dc-arrow-head-filled-32)"></path></svg>
+<button type="button" onClick="{{pick.unl}}" class="dg-card {{cls.unl}}" style="position: absolute; left: 16px; top: 184px; width: 160px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.unl}}; border: 1px solid {{bd.unl}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Unlocked</b><br><span style="font-size: 12.5px; color: #8A8A85">you&#x27;re at the desk</span></span></button>
+<button type="button" onClick="{{pick.loc}}" class="dg-card {{cls.loc}}" style="position: absolute; left: 300px; top: 184px; width: 160px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.loc}}; border: 1px solid {{bd.loc}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Locked</b><br><span style="font-size: 12.5px; color: #8A8A85">key still in RAM</span></span></button>
+<button type="button" onClick="{{pick.asl}}" class="dg-card {{cls.asl}}" style="position: absolute; left: 300px; top: 330px; width: 160px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.asl}}; border: 1px solid {{bd.asl}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Asleep</b><br><span style="font-size: 12.5px; color: #8A8A85">lid shut · key in RAM</span></span></button>
+<button type="button" onClick="{{pick.off}}" class="dg-card {{cls.off}}" style="position: absolute; left: 656px; top: 184px; width: 160px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.off}}; border: 1px solid {{bd.off}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Powered off</b><br><span style="font-size: 12.5px; color: #8A8A85">key gone · needs passphrase</span></span></button>
+<button type="button" onClick="{{pick.phone}}" class="dg-card {{cls.phone}}" style="position: absolute; left: 656px; top: 40px; width: 160px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.phone}}; border: 1px solid {{bd.phone}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Phone button</b><br><span style="font-size: 12.5px; color: #8A8A85">over Tailscale</span></span></button>
+<div style="position: absolute; left: 198px; top: 192px; width: 80px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">face check</div>
+<div style="position: absolute; left: 392px; top: 284px; width: 60px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">lid shut</div>
+<div style="position: absolute; left: 488px; top: 192px; width: 140px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">panic</div>
+<div style="position: absolute; left: 548px; top: 378px; width: 100px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">hibernate</div>
+</div>
+</div>
+<div style="border-top: 1px solid #1F1F1F; background: #141416; padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 24px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: {{infoColor}}">{{info.t}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8A8A85">{{info.w}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #75756F; min-width: 36px; text-align: right">{{stepLabel}}</span>
+<button type="button" class="dg-btn" onClick="{{prev}}" aria-label="Previous step">←</button>
+<sc-for list="{{walks}}" as="wk" hint-placeholder-count="1">
+<button type="button" class="dg-btn {{wk.cls}}" onClick="{{wk.go}}">{{wk.label}}</button>
+</sc-for>
+<button type="button" class="dg-btn" onClick="{{next}}" aria-label="Next step">→</button>
+</div>
+</div>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #B5B5AF; max-width: 72ch">{{info.p}}</p>
+</div>
+</div>
+<figcaption style="margin-top: 10px; font-size: 13px; color: #75756F">Click a state, or press play to see what happens when someone takes the laptop.</figcaption>
+</figure>
+
+<div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
+<article style="padding-top: 72px; display: flex; flex-direction: column; gap: 22px; color: #B5B5AF">
+<h2 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Why I built it</h2>
+<p style="margin: 0">I carry my laptop everywhere, and it has access to everything: the cluster, my repos, my accounts. I wanted two things. If I walk away and forget to lock it, it should lock itself. And if it gets stolen, I want a button on my phone that makes it useless.</p>
+
+<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">The idea that changed the design</h2>
+<p style="margin: 0">My first plan was a remote "wipe the keys" button. Then I realised the disk is already encrypted. The real question after a theft isn't whether it's encrypted, it's whether the key is still sitting in RAM.</p>
+<p style="margin: 0">A laptop that's powered off is safe: it needs my passphrase. One that's asleep with the lid shut is not. So the most useful thing the phone button can do is simply power the machine off. That's why there's no destructive endpoint at all.</p>
+
+<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">How it works</h2>
+<p style="margin: 0">Every few minutes the camera looks for my face. If nobody's there for too long, or someone else is, the screen locks. From my phone, over Tailscale, I can lock it or power it off. It also hibernates after 35 idle minutes, a shut lid, or three failed logins. Everything runs locally: no cloud, no model downloads, no account.</p>
+
+<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Thoughts</h2>
+<p style="margin: 0">The hardest part wasn't face matching, it was failing safely. A broken camera has to log an error and keep going, never lock me out because the hardware glitched. Writing the threat model down first saved me from building the wrong thing. [Add your own take.]</p>
+</article>
+
+<p style="margin: 48px 0 0; display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+<a href="https://github.com/ilmal/lockdown" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Source on GitHub ↗</a>
+</p>
+
+<a href="Main.dc.html" style="margin-top: 72px; padding: 32px 0 72px; border-top: 1px solid #1F1F1F; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #75756F">Back to</span>
+<span style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em">All projects</span>
+</span>
+<span style="font-size: 22px; color: #75756F" aria-hidden="true">→</span>
+</a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.D = {"cards": {"unl": {"t": "Unlocked", "w": "normal use", "p": "Every few minutes the camera checks that it's still you.", "a": ["unl-loc"]}, "loc": {"t": "Locked", "w": "screen locked, machine on", "p": "Safer, but the disk key is still in memory.", "a": ["unl-loc", "loc-asl", "loc-off"]}, "asl": {"t": "Asleep", "w": "the dangerous state", "p": "A suspended laptop keeps the disk-encryption key in RAM. This is the state a thief wants.", "a": ["loc-asl", "asl-off"], "tone": "warn"}, "off": {"t": "Powered off", "w": "the only safe state", "p": "No key in memory. Without the passphrase, the disk is unreadable. That's why the phone button powers off instead of wiping.", "a": ["loc-off", "phone-off", "asl-off"]}, "phone": {"t": "Phone button", "w": "lock, or lock and power off", "p": "An iOS Shortcut or Android widget calls the laptop over Tailscale with a token.", "a": ["phone-off"]}}, "keys": ["unl", "loc", "asl", "off", "phone"], "arrows": ["unl-loc", "loc-asl", "loc-off", "phone-off", "asl-off"], "walks": [{"label": "Someone takes it", "steps": [{"k": "unl", "t": "You walk away", "w": "unlocked", "p": "Forgot to lock it. Happens.", "a": []}, {"k": "loc", "t": "Nobody at the desk for 5 minutes", "w": "face check → locked", "p": "The camera notices and locks the screen.", "a": ["unl-loc"]}, {"k": "asl", "t": "Lid shut: asleep, key in RAM", "w": "the dangerous state", "p": "Someone grabs it. A suspended laptop still holds the disk key in memory.", "a": ["loc-asl"], "tone": "deny"}, {"k": "off", "t": "Idle, lid shut or 3 bad logins", "w": "hibernate", "p": "After 35 idle minutes, a shut lid or three failed passwords, it powers off and the key is gone.", "a": ["asl-off"]}, {"k": "phone", "t": "Or press the button", "w": "from your phone", "p": "Lock, then power off, from anywhere on the tailnet.", "a": ["phone-off"]}, {"k": "off", "t": "Powered off", "w": "safe", "p": "No key in RAM. Without the passphrase, the disk is just noise.", "a": ["phone-off"]}]}], "start": "asl"};
+this.state = { sel: this.D.start, walk: -1, i: 0, playing: false };
+this.timer = null;
+}
+componentWillUnmount() { this.stop(); }
+stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+play(w) {
+this.stop();
+const steps = this.D.walks[w].steps;
+this.setState({ walk: w, i: 0, playing: true });
+const ms = (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 4200 : 2800;
+this.timer = setInterval(() => {
+const i = this.state.i + 1;
+if (i >= steps.length) { this.stop(); this.setState({ playing: false }); return; }
+this.setState({ i: i });
+}, ms);
+}
+move(d) {
+this.stop();
+const w = this.state.walk < 0 ? 0 : this.state.walk;
+const n = this.D.walks[w].steps.length;
+const i = this.state.walk < 0 ? (d > 0 ? 0 : n - 1) : (this.state.i + d + n) % n;
+this.setState({ walk: w, i: i, playing: false });
+}
+renderVals() {
+const D = this.D, s = this.state;
+let active, tone = 'ok', lit = [], info, stepLabel = '';
+if (s.walk >= 0) {
+const st = D.walks[s.walk].steps[s.i];
+active = st.k; tone = st.tone || 'ok'; lit = st.a || [];
+info = st; stepLabel = (s.i + 1) + '/' + D.walks[s.walk].steps.length;
+} else {
+const c = D.cards[s.sel];
+active = s.sel; lit = c.a || []; info = c;
+}
+const hot = tone === 'deny' ? '#FF6B5E' : '#4DAAFC';
+const bd = {}, bg = {}, cls = {}, pick = {}, ac = {}, acl = {};
+D.keys.forEach((k) => {
+const on = k === active;
+bd[k] = on ? hot : (D.cards[k].tone === 'warn' ? '#5A2A2A' : '#2A2A2F');
+bg[k] = on ? (tone === 'deny' ? '#2A1414' : '#0F2233') : '#17171A';
+cls[k] = on ? (tone === 'deny' ? 'dg-deny' : 'dg-on') : '';
+pick[k] = () => { this.stop(); this.setState({ sel: k, walk: -1, playing: false }); };
+});
+D.arrows.forEach((a) => {
+const on = lit.indexOf(a) >= 0;
+ac[a] = on ? hot : '#3A3A40';
+acl[a] = on ? 'dg-flow' : '';
+});
+const walks = D.walks.map((w, j) => ({
+label: (s.playing && s.walk === j) ? 'Stop' : w.label,
+cls: j === 0 ? 'dg-pri' : '',
+go: () => { if (s.playing && s.walk === j) { this.stop(); this.setState({ playing: false }); } else { this.play(j); } }
+}));
+return {
+bd, bg, cls, pick, ac, acl, walks, stepLabel,
+info: { t: info.t, w: info.w, p: info.p },
+infoColor: tone === 'deny' ? '#FF8A80' : '#F5F5F4',
+prev: () => this.move(-1),
+next: () => this.move(1)
+};
+}
+}
+</script>
+</body>
+</html>

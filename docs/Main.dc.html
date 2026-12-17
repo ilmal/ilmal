@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nils Malmberg</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="background: #0A0A0A; color: #F5F5F4; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
+<div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
+
+<nav aria-label="Main" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; font-size: 15px">
+<a href="Main.dc.html" style="padding: 10px 0; font-weight: 500">Nils Malmberg</a>
+<div style="display: flex; gap: 24px">
+<a href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">GitHub</a>
+<a href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">Contact</a>
+<a href="About.dc.html" style="padding: 10px 0; color: #8A8A85">About</a>
+</div>
+</nav>
+
+<header style="padding: 112px 0 88px; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-size: clamp(40px, 6vw, 56px); font-weight: 500; line-height: 1.05; letter-spacing: -0.04em">Hey, I'm Nils.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #A1A19B">I'm a software engineer from Sweden, building things. Below is some of my stuff, most of it running on a Kubernetes cluster in my garage, and a few notes on why I built it.</p>
+</header>
+
+<section aria-label="Posts" style="display: flex; flex-direction: column">
+<h2 style="margin: 0 0 8px; font-size: 14px; font-weight: 400; color: #75756F">Projects</h2>
+
+<a href="agents.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 24px 0; border-top: 1px solid #1F1F1F">
+<span style="font-size: 14px; color: #75756F">agents · Dec 2026</span>
+<span style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3">The model is not a security boundary</span>
+<span style="color: #8A8A85">Why my Claude agents run in throwaway pods with nothing in them.</span>
+</a>
+<a href="skills-view.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 24px 0; border-top: 1px solid #1F1F1F">
+<span style="font-size: 14px; color: #75756F">skills-view · Dec 2026</span>
+<span style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3">A hundred skills, and no idea which ones my agent read</span>
+<span style="color: #8A8A85">So I built a map of them, with what they cost and how agents actually use them.</span>
+</a>
+<a href="rep.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 24px 0; border-top: 1px solid #1F1F1F">
+<span style="font-size: 14px; color: #75756F">Rep · Dec 2026</span>
+<span style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3">A gym tracker that asks one question</span>
+<span style="color: #8A8A85">Did you train enough this week? Everything else in the app follows from that.</span>
+</a>
+<a href="dtc.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 24px 0; border-top: 1px solid #1F1F1F">
+<span style="font-size: 14px; color: #75756F">dtc · Dec 2026</span>
+<span style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3">Too many terminals on too many machines</span>
+<span style="color: #8A8A85">One dashboard for every tmux session I have, wherever it runs.</span>
+</a>
+<a href="lockdown.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 24px 0; border-top: 1px solid #1F1F1F; border-bottom: 1px solid #1F1F1F">
+<span style="font-size: 14px; color: #75756F">lockdown · Nov 2026</span>
+<span style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3">Power off beats wipe</span>
+<span style="color: #8A8A85">What I learned building a panic button for my laptop.</span>
+</a>
+</section>
+
+<footer style="padding: 64px 0 72px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 15px">
+<a href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">More on GitHub →</a>
+<a href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">nils@ilmal.se</a>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
