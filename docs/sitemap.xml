@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ilmal.se/</loc></url>
+  <url><loc>https://ilmal.se/About.dc.html</loc></url>
+  <url><loc>https://ilmal.se/agents.dc.html</loc></url>
+  <url><loc>https://ilmal.se/skills-view.dc.html</loc></url>
+  <url><loc>https://ilmal.se/rep.dc.html</loc></url>
+  <url><loc>https://ilmal.se/dtc.dc.html</loc></url>
+  <url><loc>https://ilmal.se/lockdown.dc.html</loc></url>
 </urlset>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About — Nils Malmberg</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="background: #0A0A0A; color: #F5F5F4; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.65; min-height: 100vh">
+<div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
+
+<nav aria-label="Main" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; font-size: 15px">
+<a href="Main.dc.html" style="padding: 10px 0; font-weight: 500">Nils Malmberg</a>
+<div style="display: flex; gap: 24px">
+<a href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">GitHub</a>
+<a href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">Contact</a>
+<a href="About.dc.html" style="padding: 10px 0; color: #F5F5F4">About</a>
+</div>
+</nav>
+
+<header style="padding: 112px 0 72px; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-size: clamp(40px, 6vw, 56px); font-weight: 500; line-height: 1.05; letter-spacing: -0.04em">About</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #A1A19B">I started by hosting game servers for friends in 2017, and I've been running my own infrastructure ever since. If a game can have a server, I've probably hosted it.</p>
+</header>
+
+<section aria-label="Journey" style="display: flex; flex-direction: column">
+<h2 style="margin: 0 0 8px; font-size: 14px; font-weight: 400; color: #75756F">Journey</h2>
+
+<div style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid #1F1F1F">
+<span style="color: #75756F; font-size: 15px">2024 – now</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 500">Founding engineer, Gradr</span>
+<span style="color: #8A8A85">Joined the team of founding engineers.</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid #1F1F1F">
+<span style="color: #75756F; font-size: 15px">2023 – now</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 500">Computer science, KTH</span>
+<span style="color: #8A8A85">KTH Royal Institute of Technology, Stockholm.</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid #1F1F1F">
+<span style="color: #75756F; font-size: 15px">2023</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 500">Thesis: distributed AI training on Kubernetes</span>
+<span style="color: #8A8A85">My upper secondary school thesis, run on my own cluster.</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid #1F1F1F">
+<span style="color: #75756F; font-size: 15px">2021</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 500">First trained CNN</span>
+<span style="color: #8A8A85">The start of building with machine learning.</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid #1F1F1F">
+<span style="color: #75756F; font-size: 15px">2019</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 500">First Kubernetes cluster, first website</span>
+<span style="color: #8A8A85">The game servers needed somewhere better to live.</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid #1F1F1F; border-bottom: 1px solid #1F1F1F">
+<span style="color: #75756F; font-size: 15px">2017</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 500">First game server</span>
+<span style="color: #8A8A85">Then many more. If it had a server, I hosted it.</span>
+</div>
+</div>
+</section>
+
+<section style="padding-top: 72px; display: flex; flex-direction: column; gap: 16px; color: #A1A19B">
+<h2 style="margin: 0; font-size: 20px; font-weight: 500; color: #F5F5F4">The garage</h2>
+<p style="margin: 0">At its peak the cluster ran on more than ten nodes at a time, a mix of old consumer hardware and server-grade machines. It has offsite backups and emergency spin-up systems, so things come back when something breaks. Most of the projects here run on it.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; padding: 8px 0 0">
+<div style="background: #131313; border: 1px solid #1F1F1F; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 28px; font-weight: 500; letter-spacing: -0.03em; color: #F5F5F4">10+</span>
+<span style="font-size: 14px; color: #8A8A85">nodes at a time</span>
+</div>
+<div style="background: #131313; border: 1px solid #1F1F1F; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 28px; font-weight: 500; letter-spacing: -0.03em; color: #F5F5F4">Offsite</span>
+<span style="font-size: 14px; color: #8A8A85">backups</span>
+</div>
+<div style="background: #131313; border: 1px solid #1F1F1F; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 28px; font-weight: 500; letter-spacing: -0.03em; color: #F5F5F4">Spin-up</span>
+<span style="font-size: 14px; color: #8A8A85">for emergencies</span>
+</div>
+</div>
+
+<h2 style="margin: 40px 0 0; font-size: 20px; font-weight: 500; color: #F5F5F4">What I like working on</h2>
+<p style="margin: 0">Large projects. Being close to the product. Shipping fast, and being around for what happens after it ships.</p>
+
+<h2 style="margin: 40px 0 0; font-size: 20px; font-weight: 500; color: #F5F5F4">Outside of code</h2>
+<p style="margin: 0">I'm a former professional swimmer, which pretty much sums up my entire youth.</p>
+</section>
+
+<footer style="padding: 72px 0 72px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 15px">
+<a href="Main.dc.html" style="padding: 10px 0; color: #8A8A85">← Projects</a>
+<a href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">nils@ilmal.se</a>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

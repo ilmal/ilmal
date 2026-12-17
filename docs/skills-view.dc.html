@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A hundred skills, and no idea which ones my agent read — Nils Malmberg</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
+.dg-card{transition:background .25s,border-color .25s,box-shadow .25s,opacity .25s}
+.dg-card:hover{border-color:#5A5A62 !important}
+.dg-card:focus-visible{outline:2px solid #4DAAFC;outline-offset:2px}
+.dg-on{box-shadow:0 0 0 4px rgba(77,170,252,.18);animation:dgpulse 1.8s ease-in-out infinite}
+.dg-deny{box-shadow:0 0 0 4px rgba(255,107,94,.2);animation:dgpulsered 1.8s ease-in-out infinite}
+@keyframes dgpulse{50%{box-shadow:0 0 0 9px rgba(77,170,252,.05)}}
+@keyframes dgpulsered{50%{box-shadow:0 0 0 9px rgba(255,107,94,.06)}}
+.dg-arrow{transition:stroke .25s}
+.dg-flow path{stroke-dasharray:6 6;animation:dgflow .7s linear infinite}
+@keyframes dgflow{to{stroke-dashoffset:-12}}
+.dg-btn{background:#1B1B1F;border:1px solid #2A2A2F;color:#F5F5F4;border-radius:8px;min-height:40px;padding:0 14px;font:500 14px 'Inter Tight',sans-serif;cursor:pointer;white-space:nowrap}
+.dg-btn:hover{border-color:#5A5A62}
+.dg-pri{background:#F5F5F4;border-color:#F5F5F4;color:#0A0A0A}
+.dg-pri:hover{background:#FFFFFF}
+@media (prefers-reduced-motion: reduce){.dg-on,.dg-deny,.dg-flow path{animation:none}}
+</style>
+</helmet>
+<div style="background: #0A0A0A; color: #F5F5F4; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.7; min-height: 100vh">
+
+<div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
+<nav aria-label="Main" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; font-size: 15px">
+<a href="Main.dc.html" style="padding: 10px 0; font-weight: 500">Nils Malmberg</a>
+<div style="display: flex; gap: 24px">
+<a href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">GitHub</a>
+<a href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">Contact</a>
+<a href="About.dc.html" style="padding: 10px 0; color: #8A8A85">About</a>
+</div>
+</nav>
+<header style="padding: 96px 0 56px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 15px; color: #75756F">skills-view · TypeScript · Dec 2026</p>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em">A hundred skills, and no idea which ones my agent read</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #8A8A85">So I built a map of them: what's there, what it costs, and how agents actually use it.</p>
+</header>
+</div>
+
+<figure style="max-width: 880px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<div style="border-radius: 16px; background: #111113; border: 1px solid #1F1F1F; overflow: hidden">
+<div style="overflow-x: auto; padding: 24px 0">
+<div style="position: relative; width: 832px; height: 420px; margin: 0 auto">
+<svg role="img" aria-label="From Skills folder" class="dg-arrow {{acl.trunk}}" width="30" height="8" viewBox="0 0 30 8" preserveAspectRatio="none" style="position: absolute; left: 166px; top: 206px; width: 30px; height: 8px; overflow: visible; fill: none; stroke: {{ac.trunk}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 30 4"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.f-list}}" width="8" height="102" viewBox="0 0 8 102" preserveAspectRatio="none" style="position: absolute; left: 192px; top: 108px; width: 8px; height: 102px; overflow: visible; fill: none; stroke: {{ac.f-list}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 102 L 4 0"></path></svg>
+<svg role="img" aria-label="From Skills folder to Always-on listing" class="dg-arrow {{acl.f-list}}" width="35" height="8" viewBox="0 0 35 8" preserveAspectRatio="none" style="position: absolute; left: 196px; top: 104px; width: 35px; height: 8px; overflow: visible; fill: none; stroke: {{ac.f-list}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 31 4" marker-end="url(#dc-arrow-head-filled-7)"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.f-lib}}" width="8" height="102" viewBox="0 0 8 102" preserveAspectRatio="none" style="position: absolute; left: 192px; top: 210px; width: 8px; height: 102px; overflow: visible; fill: none; stroke: {{ac.f-lib}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 102"></path></svg>
+<svg role="img" aria-label="From Skills folder to Library tier" class="dg-arrow {{acl.f-lib}}" width="35" height="8" viewBox="0 0 35 8" preserveAspectRatio="none" style="position: absolute; left: 196px; top: 308px; width: 35px; height: 8px; overflow: visible; fill: none; stroke: {{ac.f-lib}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-8" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 31 4" marker-end="url(#dc-arrow-head-filled-8)"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.list-sess}}" width="28" height="8" viewBox="0 0 28 8" preserveAspectRatio="none" style="position: absolute; left: 452px; top: 104px; width: 28px; height: 8px; overflow: visible; fill: none; stroke: {{ac.list-sess}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 28 4"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.list-sess}}" width="8" height="90" viewBox="0 0 8 90" preserveAspectRatio="none" style="position: absolute; left: 476px; top: 108px; width: 8px; height: 90px; overflow: visible; fill: none; stroke: {{ac.list-sess}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 90"></path></svg>
+<svg role="img" aria-label="From Always-on listing to Session" class="dg-arrow {{acl.list-sess}}" width="27" height="8" viewBox="0 0 27 8" preserveAspectRatio="none" style="position: absolute; left: 480px; top: 194px; width: 27px; height: 8px; overflow: visible; fill: none; stroke: {{ac.list-sess}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-9" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 23 4" marker-end="url(#dc-arrow-head-filled-9)"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.lib-sess}}" width="28" height="8" viewBox="0 0 28 8" preserveAspectRatio="none" style="position: absolute; left: 452px; top: 308px; width: 28px; height: 8px; overflow: visible; fill: none; stroke: {{ac.lib-sess}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 28 4"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.lib-sess}}" width="8" height="90" viewBox="0 0 8 90" preserveAspectRatio="none" style="position: absolute; left: 476px; top: 222px; width: 8px; height: 90px; overflow: visible; fill: none; stroke: {{ac.lib-sess}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 90 L 4 0"></path></svg>
+<svg role="img" aria-label="From Library tier to Session, when read" class="dg-arrow {{acl.lib-sess}}" width="27" height="8" viewBox="0 0 27 8" preserveAspectRatio="none" style="position: absolute; left: 480px; top: 218px; width: 27px; height: 8px; overflow: visible; fill: none; stroke: {{ac.lib-sess}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-10" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 23 4" marker-end="url(#dc-arrow-head-filled-10)"></path></svg>
+<svg role="img" aria-label="From Session to Trace" class="dg-arrow {{acl.sess-trace}}" width="35" height="8" viewBox="0 0 35 8" preserveAspectRatio="none" style="position: absolute; left: 644px; top: 206px; width: 35px; height: 8px; overflow: visible; fill: none; stroke: {{ac.sess-trace}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-11" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 31 4" marker-end="url(#dc-arrow-head-filled-11)"></path></svg>
+<svg role="img" aria-label="From Trace to skills-view" class="dg-arrow {{acl.trace-view}}" width="8" height="83" viewBox="0 0 8 83" preserveAspectRatio="none" style="position: absolute; left: 744px; top: 246px; width: 8px; height: 83px; overflow: visible; fill: none; stroke: {{ac.trace-view}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-12" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 79" marker-end="url(#dc-arrow-head-filled-12)"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.view-folder}}" width="589" height="8" viewBox="0 0 589 8" preserveAspectRatio="none" style="position: absolute; left: 91px; top: 362px; width: 589px; height: 8px; overflow: visible; fill: none; stroke: {{ac.view-folder}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 589 4 L 0 4"></path></svg>
+<svg role="img" aria-label="From skills-view back to Skills folder, fixing descriptions" class="dg-arrow {{acl.view-folder}}" width="8" height="119" viewBox="0 0 8 119" preserveAspectRatio="none" style="position: absolute; left: 87px; top: 247px; width: 8px; height: 119px; overflow: visible; fill: none; stroke: {{ac.view-folder}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-13" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 119 L 4 4" marker-end="url(#dc-arrow-head-filled-13)"></path></svg>
+<button type="button" onClick="{{pick.folder}}" class="dg-card {{cls.folder}}" style="position: absolute; left: 16px; top: 174px; width: 150px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.folder}}; border: 1px solid {{bd.folder}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Skills folder</b><br><span style="font-size: 12.5px; color: #8A8A85">100+ entries</span></span></button>
+<button type="button" onClick="{{pick.listing}}" class="dg-card {{cls.listing}}" style="position: absolute; left: 232px; top: 72px; width: 220px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.listing}}; border: 1px solid {{bd.listing}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Always-on listing</b><br><span style="font-size: 12.5px; color: #8A8A85">every session pays for it</span></span></button>
+<button type="button" onClick="{{pick.library}}" class="dg-card {{cls.library}}" style="position: absolute; left: 232px; top: 276px; width: 220px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.library}}; border: 1px solid {{bd.library}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Library tier</b><br><span style="font-size: 12.5px; color: #8A8A85">free until a step reads it</span></span></button>
+<button type="button" onClick="{{pick.session}}" class="dg-card {{cls.session}}" style="position: absolute; left: 508px; top: 174px; width: 136px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.session}}; border: 1px solid {{bd.session}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Session</b><br><span style="font-size: 12.5px; color: #8A8A85">Claude Code</span></span></button>
+<button type="button" onClick="{{pick.trace}}" class="dg-card {{cls.trace}}" style="position: absolute; left: 680px; top: 174px; width: 136px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.trace}}; border: 1px solid {{bd.trace}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Trace</b><br><span style="font-size: 12.5px; color: #8A8A85">every call and read</span></span></button>
+<button type="button" onClick="{{pick.view}}" class="dg-card {{cls.view}}" style="position: absolute; left: 680px; top: 330px; width: 136px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.view}}; border: 1px solid {{bd.view}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">skills-view</b><br><span style="font-size: 12.5px; color: #8A8A85">map · traces · context</span></span></button>
+<div style="position: absolute; left: 310px; top: 378px; width: 140px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">fix descriptions</div>
+</div>
+</div>
+<div style="border-top: 1px solid #1F1F1F; background: #141416; padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 24px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: {{infoColor}}">{{info.t}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8A8A85">{{info.w}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #75756F; min-width: 36px; text-align: right">{{stepLabel}}</span>
+<button type="button" class="dg-btn" onClick="{{prev}}" aria-label="Previous step">←</button>
+<sc-for list="{{walks}}" as="wk" hint-placeholder-count="1">
+<button type="button" class="dg-btn {{wk.cls}}" onClick="{{wk.go}}">{{wk.label}}</button>
+</sc-for>
+<button type="button" class="dg-btn" onClick="{{next}}" aria-label="Next step">→</button>
+</div>
+</div>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #B5B5AF; max-width: 72ch">{{info.p}}</p>
+</div>
+</div>
+<figcaption style="margin-top: 10px; font-size: 13px; color: #75756F">Click a part, or press play to follow one session from folder to fix.</figcaption>
+</figure>
+
+<div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
+<article style="padding-top: 72px; display: flex; flex-direction: column; gap: 22px; color: #B5B5AF">
+<h2 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Why I built it</h2>
+<p style="margin: 0">My Claude Code skills folder grew past a hundred entries. I had no idea which ones the agent actually opened, how much context they were eating, or why it sometimes went off in the wrong direction. I was tuning something I couldn't see.</p>
+
+<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">What I found</h2>
+<p style="margin: 0">Most of my "skills" weren't tasks at all. They were runbooks, gotchas, guides, maps of systems, reference material: knowledge the agent should read, not run. Tagging each one with a kind changed how I organised the whole folder.</p>
+<p style="margin: 0">The other surprise was cost. Every always-on skill's description is loaded into every session, inside a budget of about 1% of the context window. Go over it and descriptions are dropped silently. I had no idea which of mine were at risk.</p>
+
+<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">How it works</h2>
+<p style="margin: 0">A small server reads the skills folder and serves it to a static page with four views: a map, traces, context cost, and an inventory. Traces are rebuilt from real session transcripts: every skill call and file read, in order, subagents included, with nothing inferred.</p>
+</article>
+
+<figure style="margin: 56px 0 0"><img src="assets/skills-view-map.webp" alt="skills-view's map: tasks as squares, knowledge as circles, grouped by kind" style="display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #1F1F1F"><figcaption style="margin-top: 10px; font-size: 13px; color: #75756F">The real thing: the map view.</figcaption></figure>
+
+<article style="padding-top: 56px; display: flex; flex-direction: column; gap: 22px; color: #B5B5AF">
+<h2 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Thoughts</h2>
+<p style="margin: 0">I shortened almost every description, since they're paid for in every session, and moved the detail into reference files that load only when a step needs them. The best moment was a trace that showed exactly which description kept pulling the agent into the wrong runbook. A one-line fix I'd never have found by guessing.</p>
+</article>
+
+<p style="margin: 48px 0 0; display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+<a href="https://skills-view.ilmal.se" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Try the live demo ↗</a>
+<a href="https://github.com/ilmal/skills-view" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Source on GitHub ↗</a>
+</p>
+
+<a href="rep.dc.html" style="margin-top: 72px; padding: 32px 0 72px; border-top: 1px solid #1F1F1F; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #75756F">Next</span>
+<span style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em">A gym tracker that asks one question</span>
+</span>
+<span style="font-size: 22px; color: #75756F" aria-hidden="true">→</span>
+</a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.D = {"cards": {"folder": {"t": "Skills folder", "w": "~/.claude/skills", "p": "Over a hundred entries. Most turned out not to be tasks at all, but knowledge: runbooks, gotchas, guides, system maps and references.", "a": ["trunk", "f-list", "f-lib"]}, "listing": {"t": "Always-on listing", "w": "≈1% of the context window", "p": "Every always-on skill's name and description is loaded into every session. Go over the budget and descriptions are dropped silently, least-used first.", "a": ["trunk", "f-list", "list-sess"], "tone": "warn"}, "library": {"t": "Library tier", "w": "costs nothing up front", "p": "Reference material that only loads when a step asks for it. This is where most of my detail ended up.", "a": ["trunk", "f-lib", "lib-sess"]}, "session": {"t": "Session", "w": "the agent picks by description", "p": "The agent only sees descriptions at first, so a vague one pulls it into the wrong skill.", "a": ["list-sess", "lib-sess", "sess-trace"]}, "trace": {"t": "Trace", "w": "rebuilt from the transcript", "p": "Every skill call and every file read, in order, subagents included. If the transcript doesn't show it, it isn't in the trace.", "a": ["sess-trace", "trace-view"]}, "view": {"t": "skills-view", "w": "four views on one folder", "p": "A map of the folder, replayed traces, context cost against the budget, and an inventory table.", "a": ["trace-view", "view-folder"]}}, "keys": ["folder", "listing", "library", "session", "trace", "view"], "arrows": ["trunk", "f-list", "f-lib", "list-sess", "lib-sess", "sess-trace", "trace-view", "view-folder"], "walks": [{"label": "Follow a session", "steps": [{"k": "folder", "t": "It starts with the folder", "w": "100+ entries", "p": "Tasks mixed with knowledge, all in one place.", "a": []}, {"k": "listing", "t": "Every description is loaded up front", "w": "always-on listing", "p": "Each session pays for every always-on description, before doing anything.", "a": ["trunk", "f-list"]}, {"k": "listing", "t": "Over budget: dropped without a word", "w": "silent failure", "p": "Past about 1% of the context window, the least-used descriptions just disappear.", "a": ["trunk", "f-list"], "tone": "deny"}, {"k": "library", "t": "Detail waits in the library", "w": "free until read", "p": "Reference files cost nothing until a step needs them.", "a": ["trunk", "f-lib"]}, {"k": "session", "t": "The agent picks a skill", "w": "by description only", "p": "A vague description pulls it into the wrong runbook.", "a": ["list-sess", "lib-sess"]}, {"k": "trace", "t": "The session becomes a trace", "w": "nothing inferred", "p": "Every skill call and file read, in order.", "a": ["sess-trace"]}, {"k": "view", "t": "skills-view shows what happened", "w": "map · traces · context", "p": "Where agents land first, what they read most, what they never reach.", "a": ["trace-view"]}, {"k": "folder", "t": "And I fix the folder", "w": "the loop", "p": "Shorter descriptions, detail moved to the library, every entry tagged with a kind.", "a": ["view-folder"]}]}], "start": "listing"};
+this.state = { sel: this.D.start, walk: -1, i: 0, playing: false };
+this.timer = null;
+}
+componentWillUnmount() { this.stop(); }
+stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+play(w) {
+this.stop();
+const steps = this.D.walks[w].steps;
+this.setState({ walk: w, i: 0, playing: true });
+const ms = (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 4200 : 2800;
+this.timer = setInterval(() => {
+const i = this.state.i + 1;
+if (i >= steps.length) { this.stop(); this.setState({ playing: false }); return; }
+this.setState({ i: i });
+}, ms);
+}
+move(d) {
+this.stop();
+const w = this.state.walk < 0 ? 0 : this.state.walk;
+const n = this.D.walks[w].steps.length;
+const i = this.state.walk < 0 ? (d > 0 ? 0 : n - 1) : (this.state.i + d + n) % n;
+this.setState({ walk: w, i: i, playing: false });
+}
+renderVals() {
+const D = this.D, s = this.state;
+let active, tone = 'ok', lit = [], info, stepLabel = '';
+if (s.walk >= 0) {
+const st = D.walks[s.walk].steps[s.i];
+active = st.k; tone = st.tone || 'ok'; lit = st.a || [];
+info = st; stepLabel = (s.i + 1) + '/' + D.walks[s.walk].steps.length;
+} else {
+const c = D.cards[s.sel];
+active = s.sel; lit = c.a || []; info = c;
+}
+const hot = tone === 'deny' ? '#FF6B5E' : '#4DAAFC';
+const bd = {}, bg = {}, cls = {}, pick = {}, ac = {}, acl = {};
+D.keys.forEach((k) => {
+const on = k === active;
+bd[k] = on ? hot : (D.cards[k].tone === 'warn' ? '#5A2A2A' : '#2A2A2F');
+bg[k] = on ? (tone === 'deny' ? '#2A1414' : '#0F2233') : '#17171A';
+cls[k] = on ? (tone === 'deny' ? 'dg-deny' : 'dg-on') : '';
+pick[k] = () => { this.stop(); this.setState({ sel: k, walk: -1, playing: false }); };
+});
+D.arrows.forEach((a) => {
+const on = lit.indexOf(a) >= 0;
+ac[a] = on ? hot : '#3A3A40';
+acl[a] = on ? 'dg-flow' : '';
+});
+const walks = D.walks.map((w, j) => ({
+label: (s.playing && s.walk === j) ? 'Stop' : w.label,
+cls: j === 0 ? 'dg-pri' : '',
+go: () => { if (s.playing && s.walk === j) { this.stop(); this.setState({ playing: false }); } else { this.play(j); } }
+}));
+return {
+bd, bg, cls, pick, ac, acl, walks, stepLabel,
+info: { t: info.t, w: info.w, p: info.p },
+infoColor: tone === 'deny' ? '#FF8A80' : '#F5F5F4',
+prev: () => this.move(-1),
+next: () => this.move(1)
+};
+}
+}
+</script>
+</body>
+</html>

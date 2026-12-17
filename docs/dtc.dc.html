@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Too many terminals on too many machines — Nils Malmberg</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
+.dg-card{transition:background .25s,border-color .25s,box-shadow .25s,opacity .25s}
+.dg-card:hover{border-color:#5A5A62 !important}
+.dg-card:focus-visible{outline:2px solid #4DAAFC;outline-offset:2px}
+.dg-on{box-shadow:0 0 0 4px rgba(77,170,252,.18);animation:dgpulse 1.8s ease-in-out infinite}
+.dg-deny{box-shadow:0 0 0 4px rgba(255,107,94,.2);animation:dgpulsered 1.8s ease-in-out infinite}
+@keyframes dgpulse{50%{box-shadow:0 0 0 9px rgba(77,170,252,.05)}}
+@keyframes dgpulsered{50%{box-shadow:0 0 0 9px rgba(255,107,94,.06)}}
+.dg-arrow{transition:stroke .25s}
+.dg-flow path{stroke-dasharray:6 6;animation:dgflow .7s linear infinite}
+@keyframes dgflow{to{stroke-dashoffset:-12}}
+.dg-btn{background:#1B1B1F;border:1px solid #2A2A2F;color:#F5F5F4;border-radius:8px;min-height:40px;padding:0 14px;font:500 14px 'Inter Tight',sans-serif;cursor:pointer;white-space:nowrap}
+.dg-btn:hover{border-color:#5A5A62}
+.dg-pri{background:#F5F5F4;border-color:#F5F5F4;color:#0A0A0A}
+.dg-pri:hover{background:#FFFFFF}
+@media (prefers-reduced-motion: reduce){.dg-on,.dg-deny,.dg-flow path{animation:none}}
+</style>
+</helmet>
+<div style="background: #0A0A0A; color: #F5F5F4; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.7; min-height: 100vh">
+
+<div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
+<nav aria-label="Main" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; font-size: 15px">
+<a href="Main.dc.html" style="padding: 10px 0; font-weight: 500">Nils Malmberg</a>
+<div style="display: flex; gap: 24px">
+<a href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">GitHub</a>
+<a href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">Contact</a>
+<a href="About.dc.html" style="padding: 10px 0; color: #8A8A85">About</a>
+</div>
+</nav>
+<header style="padding: 96px 0 56px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 15px; color: #75756F">dtc · Go · Dec 2026</p>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em">Too many terminals on too many machines</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #8A8A85">One dashboard for every tmux session I have, wherever it runs.</p>
+</header>
+</div>
+
+<figure style="max-width: 880px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<div style="border-radius: 16px; background: #111113; border: 1px solid #1F1F1F; overflow: hidden">
+<div style="overflow-x: auto; padding: 24px 0">
+<div style="position: relative; width: 832px; height: 380px; margin: 0 auto">
+<svg aria-hidden="true" class="dg-arrow {{acl.n1-hub}}" width="58" height="8" viewBox="0 0 58 8" preserveAspectRatio="none" style="position: absolute; left: 166px; top: 88px; width: 58px; height: 8px; overflow: visible; fill: none; stroke: {{ac.n1-hub}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 58 4"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.n1-hub}}" width="8" height="88" viewBox="0 0 8 88" preserveAspectRatio="none" style="position: absolute; left: 220px; top: 92px; width: 8px; height: 88px; overflow: visible; fill: none; stroke: {{ac.n1-hub}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 88"></path></svg>
+<svg role="img" aria-label="From node1 to Hub, heartbeat" class="dg-arrow {{acl.n1-hub}}" width="55" height="8" viewBox="0 0 55 8" preserveAspectRatio="none" style="position: absolute; left: 224px; top: 176px; width: 55px; height: 8px; overflow: visible; fill: none; stroke: {{ac.n1-hub}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-22" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 51 4" marker-end="url(#dc-arrow-head-filled-22)"></path></svg>
+<svg role="img" aria-label="From node2 to Hub, heartbeat" class="dg-arrow {{acl.n2-hub}}" width="113" height="8" viewBox="0 0 113 8" preserveAspectRatio="none" style="position: absolute; left: 166px; top: 198px; width: 113px; height: 8px; overflow: visible; fill: none; stroke: {{ac.n2-hub}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-23" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 109 4" marker-end="url(#dc-arrow-head-filled-23)"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.lap-hub}}" width="58" height="8" viewBox="0 0 58 8" preserveAspectRatio="none" style="position: absolute; left: 166px; top: 308px; width: 58px; height: 8px; overflow: visible; fill: none; stroke: {{ac.lap-hub}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 58 4"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.lap-hub}}" width="8" height="88" viewBox="0 0 8 88" preserveAspectRatio="none" style="position: absolute; left: 220px; top: 224px; width: 8px; height: 88px; overflow: visible; fill: none; stroke: {{ac.lap-hub}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 88 L 4 0"></path></svg>
+<svg role="img" aria-label="From laptop to Hub, heartbeat" class="dg-arrow {{acl.lap-hub}}" width="55" height="8" viewBox="0 0 55 8" preserveAspectRatio="none" style="position: absolute; left: 224px; top: 220px; width: 55px; height: 8px; overflow: visible; fill: none; stroke: {{ac.lap-hub}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-24" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 51 4" marker-end="url(#dc-arrow-head-filled-24)"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.hub-tui}}" width="76" height="8" viewBox="0 0 76 8" preserveAspectRatio="none" style="position: absolute; left: 460px; top: 176px; width: 76px; height: 8px; overflow: visible; fill: none; stroke: {{ac.hub-tui}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 76 4"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.hub-tui}}" width="8" height="68" viewBox="0 0 8 68" preserveAspectRatio="none" style="position: absolute; left: 532px; top: 112px; width: 8px; height: 68px; overflow: visible; fill: none; stroke: {{ac.hub-tui}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 68 L 4 0"></path></svg>
+<svg role="img" aria-label="From Hub to Dashboard" class="dg-arrow {{acl.hub-tui}}" width="75" height="8" viewBox="0 0 75 8" preserveAspectRatio="none" style="position: absolute; left: 536px; top: 108px; width: 75px; height: 8px; overflow: visible; fill: none; stroke: {{ac.hub-tui}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-25" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 71 4" marker-end="url(#dc-arrow-head-filled-25)"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.hub-page}}" width="76" height="8" viewBox="0 0 76 8" preserveAspectRatio="none" style="position: absolute; left: 460px; top: 220px; width: 76px; height: 8px; overflow: visible; fill: none; stroke: {{ac.hub-page}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 76 4"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.hub-page}}" width="8" height="48" viewBox="0 0 8 48" preserveAspectRatio="none" style="position: absolute; left: 532px; top: 224px; width: 8px; height: 48px; overflow: visible; fill: none; stroke: {{ac.hub-page}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 48"></path></svg>
+<svg role="img" aria-label="From Hub to Status page" class="dg-arrow {{acl.hub-page}}" width="75" height="8" viewBox="0 0 75 8" preserveAspectRatio="none" style="position: absolute; left: 536px; top: 268px; width: 75px; height: 8px; overflow: visible; fill: none; stroke: {{ac.hub-page}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-26" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 71 4" marker-end="url(#dc-arrow-head-filled-26)"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.ssh}}" width="8" height="56" viewBox="0 0 8 56" preserveAspectRatio="none" style="position: absolute; left: 710px; top: 24px; width: 8px; height: 56px; overflow: visible; fill: none; stroke: {{ac.ssh}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 56 L 4 0"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.ssh}}" width="623" height="8" viewBox="0 0 623 8" preserveAspectRatio="none" style="position: absolute; left: 91px; top: 20px; width: 623px; height: 8px; overflow: visible; fill: none; stroke: {{ac.ssh}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 623 4 L 0 4"></path></svg>
+<svg role="img" aria-label="From Dashboard to node1, attach over ssh" class="dg-arrow {{acl.ssh}}" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 87px; top: 24px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: {{ac.ssh}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-27" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-27)"></path></svg>
+<button type="button" onClick="{{pick.n1}}" class="dg-card {{cls.n1}}" style="position: absolute; left: 16px; top: 60px; width: 150px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.n1}}; border: 1px solid {{bd.n1}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">node1</b><br><span style="font-size: 12.5px; color: #8A8A85">dtc agent</span></span></button>
+<button type="button" onClick="{{pick.n2}}" class="dg-card {{cls.n2}}" style="position: absolute; left: 16px; top: 170px; width: 150px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.n2}}; border: 1px solid {{bd.n2}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">node2</b><br><span style="font-size: 12.5px; color: #8A8A85">dtc agent</span></span></button>
+<button type="button" onClick="{{pick.lap}}" class="dg-card {{cls.lap}}" style="position: absolute; left: 16px; top: 280px; width: 150px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.lap}}; border: 1px solid {{bd.lap}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">laptop</b><br><span style="font-size: 12.5px; color: #8A8A85">dtc agent</span></span></button>
+<button type="button" onClick="{{pick.hub}}" class="dg-card {{cls.hub}}" style="position: absolute; left: 280px; top: 148px; width: 180px; height: 108px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.hub}}; border: 1px solid {{bd.hub}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Hub</b><br><span style="font-size: 12.5px; color: #8A8A85">fleet state in one JSON file</span></span></button>
+<button type="button" onClick="{{pick.tui}}" class="dg-card {{cls.tui}}" style="position: absolute; left: 612px; top: 80px; width: 204px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.tui}}; border: 1px solid {{bd.tui}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Dashboard</b><br><span style="font-size: 12.5px; color: #8A8A85">terminal UI</span></span></button>
+<button type="button" onClick="{{pick.page}}" class="dg-card {{cls.page}}" style="position: absolute; left: 612px; top: 240px; width: 204px; height: 64px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.page}}; border: 1px solid {{bd.page}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Status page</b><br><span style="font-size: 12.5px; color: #8A8A85">no JS · works on a phone</span></span></button>
+<div style="position: absolute; left: 340px; top: 36px; width: 120px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">attach over ssh</div>
+<div style="position: absolute; left: 176px; top: 174px; width: 40px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">30 s</div>
+</div>
+</div>
+<div style="border-top: 1px solid #1F1F1F; background: #141416; padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 24px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: {{infoColor}}">{{info.t}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8A8A85">{{info.w}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #75756F; min-width: 36px; text-align: right">{{stepLabel}}</span>
+<button type="button" class="dg-btn" onClick="{{prev}}" aria-label="Previous step">←</button>
+<sc-for list="{{walks}}" as="wk" hint-placeholder-count="1">
+<button type="button" class="dg-btn {{wk.cls}}" onClick="{{wk.go}}">{{wk.label}}</button>
+</sc-for>
+<button type="button" class="dg-btn" onClick="{{next}}" aria-label="Next step">→</button>
+</div>
+</div>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #B5B5AF; max-width: 72ch">{{info.p}}</p>
+</div>
+</div>
+<figcaption style="margin-top: 10px; font-size: 13px; color: #75756F">Click a part, or press play to follow a heartbeat to the dashboard and back.</figcaption>
+</figure>
+
+<div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
+<article style="padding-top: 72px; display: flex; flex-direction: column; gap: 22px; color: #B5B5AF">
+<h2 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Why I built it</h2>
+<p style="margin: 0">I keep long-running tmux sessions on the cluster nodes and my laptop: builds, logs, agents, shells I don't want to lose. I kept forgetting which session lived on which machine, and finding one meant ssh-ing around and running tmux ls everywhere.</p>
+
+<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">How it works</h2>
+<p style="margin: 0">One Go binary plays three roles. An agent on each machine reads local tmux every 30 seconds and sends a heartbeat. A hub keeps the current state of the whole fleet in a single JSON file, and serves a status page with no JavaScript that works fine on a phone. The dashboard is a terminal UI that reads the hub and attaches or previews over ssh.</p>
+<p style="margin: 0">Every session shows its host, whether it's attached, recent activity and a live preview. I can colour and tag them into groups, and open a whole group as tabs in one window.</p>
+
+<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Thoughts</h2>
+<p style="margin: 0">Keeping the hub dumb was the right call: one file, no database, nothing clever. It's the kind of tool I use dozens of times a day without thinking about it, which is the best thing I can say about it. [Add anything you'd change.]</p>
+</article>
+
+<p style="margin: 48px 0 0; display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+<a href="https://dtc.ilmal.se" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Read the write-up ↗</a>
+<a href="https://github.com/ilmal/distrobuted-tmux-controller" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Source on GitHub ↗</a>
+</p>
+
+<a href="lockdown.dc.html" style="margin-top: 72px; padding: 32px 0 72px; border-top: 1px solid #1F1F1F; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #75756F">Next</span>
+<span style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em">Power off beats wipe</span>
+</span>
+<span style="font-size: 22px; color: #75756F" aria-hidden="true">→</span>
+</a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.D = {"cards": {"n1": {"t": "node1", "w": "agent · systemd user unit", "p": "Every 30 seconds the agent reads local tmux and posts a heartbeat. It also keeps the terminal tab titled with the session's colour and name.", "a": ["n1-hub", "ssh"]}, "n2": {"t": "node2", "w": "agent", "p": "Same binary, same heartbeat. Add a machine by running the install script on it.", "a": ["n2-hub"]}, "lap": {"t": "laptop", "w": "agent", "p": "My laptop is just another node in the fleet.", "a": ["lap-hub"]}, "hub": {"t": "Hub", "w": "the single source of fleet state", "p": "A small Go HTTP service and one JSON file. No database, nothing clever.", "a": ["n1-hub", "n2-hub", "lap-hub", "hub-tui", "hub-page"]}, "tui": {"t": "Dashboard", "w": "bubbletea TUI", "p": "Every session on every machine, with host, activity and a live preview. Colour and tag them, or open a whole group as tabs.", "a": ["hub-tui", "ssh"]}, "page": {"t": "Status page", "w": "served by the hub", "p": "A zero-JavaScript page, so I can check the fleet from my phone.", "a": ["hub-page"]}}, "keys": ["n1", "n2", "lap", "hub", "tui", "page"], "arrows": ["n1-hub", "n2-hub", "lap-hub", "hub-tui", "hub-page", "ssh"], "walks": [{"label": "Follow a heartbeat", "steps": [{"k": "n1", "t": "Each machine reads its tmux", "w": "every 30 s", "p": "Session names, attached state, activity, a preview.", "a": []}, {"k": "hub", "t": "Heartbeats land in the hub", "w": "one JSON file", "p": "The whole fleet's current state, in one place.", "a": ["n1-hub", "n2-hub", "lap-hub"]}, {"k": "tui", "t": "The dashboard reads the hub", "w": "terminal UI", "p": "34 sessions across the fleet, sorted and coloured.", "a": ["hub-tui"]}, {"k": "page", "t": "So does a plain status page", "w": "no JavaScript", "p": "Good enough to check from a phone.", "a": ["hub-page"]}, {"k": "n1", "t": "One keystroke to attach", "w": "over ssh", "p": "Pick a session on any machine and you're in it.", "a": ["ssh"]}]}], "start": "hub"};
+this.state = { sel: this.D.start, walk: -1, i: 0, playing: false };
+this.timer = null;
+}
+componentWillUnmount() { this.stop(); }
+stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+play(w) {
+this.stop();
+const steps = this.D.walks[w].steps;
+this.setState({ walk: w, i: 0, playing: true });
+const ms = (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 4200 : 2800;
+this.timer = setInterval(() => {
+const i = this.state.i + 1;
+if (i >= steps.length) { this.stop(); this.setState({ playing: false }); return; }
+this.setState({ i: i });
+}, ms);
+}
+move(d) {
+this.stop();
+const w = this.state.walk < 0 ? 0 : this.state.walk;
+const n = this.D.walks[w].steps.length;
+const i = this.state.walk < 0 ? (d > 0 ? 0 : n - 1) : (this.state.i + d + n) % n;
+this.setState({ walk: w, i: i, playing: false });
+}
+renderVals() {
+const D = this.D, s = this.state;
+let active, tone = 'ok', lit = [], info, stepLabel = '';
+if (s.walk >= 0) {
+const st = D.walks[s.walk].steps[s.i];
+active = st.k; tone = st.tone || 'ok'; lit = st.a || [];
+info = st; stepLabel = (s.i + 1) + '/' + D.walks[s.walk].steps.length;
+} else {
+const c = D.cards[s.sel];
+active = s.sel; lit = c.a || []; info = c;
+}
+const hot = tone === 'deny' ? '#FF6B5E' : '#4DAAFC';
+const bd = {}, bg = {}, cls = {}, pick = {}, ac = {}, acl = {};
+D.keys.forEach((k) => {
+const on = k === active;
+bd[k] = on ? hot : (D.cards[k].tone === 'warn' ? '#5A2A2A' : '#2A2A2F');
+bg[k] = on ? (tone === 'deny' ? '#2A1414' : '#0F2233') : '#17171A';
+cls[k] = on ? (tone === 'deny' ? 'dg-deny' : 'dg-on') : '';
+pick[k] = () => { this.stop(); this.setState({ sel: k, walk: -1, playing: false }); };
+});
+D.arrows.forEach((a) => {
+const on = lit.indexOf(a) >= 0;
+ac[a] = on ? hot : '#3A3A40';
+acl[a] = on ? 'dg-flow' : '';
+});
+const walks = D.walks.map((w, j) => ({
+label: (s.playing && s.walk === j) ? 'Stop' : w.label,
+cls: j === 0 ? 'dg-pri' : '',
+go: () => { if (s.playing && s.walk === j) { this.stop(); this.setState({ playing: false }); } else { this.play(j); } }
+}));
+return {
+bd, bg, cls, pick, ac, acl, walks, stepLabel,
+info: { t: info.t, w: info.w, p: info.p },
+infoColor: tone === 'deny' ? '#FF8A80' : '#F5F5F4',
+prev: () => this.move(-1),
+next: () => this.move(1)
+};
+}
+}
+</script>
+</body>
+</html>

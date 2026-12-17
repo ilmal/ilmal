@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The model is not a security boundary — Nils Malmberg</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
+.dg-card{transition:background .25s,border-color .25s,box-shadow .25s,opacity .25s}
+.dg-card:hover{border-color:#5A5A62 !important}
+.dg-card:focus-visible{outline:2px solid #4DAAFC;outline-offset:2px}
+.dg-on{box-shadow:0 0 0 4px rgba(77,170,252,.18);animation:dgpulse 1.8s ease-in-out infinite}
+.dg-deny{box-shadow:0 0 0 4px rgba(255,107,94,.2);animation:dgpulsered 1.8s ease-in-out infinite}
+@keyframes dgpulse{50%{box-shadow:0 0 0 9px rgba(77,170,252,.05)}}
+@keyframes dgpulsered{50%{box-shadow:0 0 0 9px rgba(255,107,94,.06)}}
+.dg-arrow{transition:stroke .25s}
+.dg-flow path{stroke-dasharray:6 6;animation:dgflow .7s linear infinite}
+@keyframes dgflow{to{stroke-dashoffset:-12}}
+.dg-btn{background:#1B1B1F;border:1px solid #2A2A2F;color:#F5F5F4;border-radius:8px;min-height:40px;padding:0 14px;font:500 14px 'Inter Tight',sans-serif;cursor:pointer;white-space:nowrap}
+.dg-btn:hover{border-color:#5A5A62}
+.dg-pri{background:#F5F5F4;border-color:#F5F5F4;color:#0A0A0A}
+.dg-pri:hover{background:#FFFFFF}
+@media (prefers-reduced-motion: reduce){.dg-on,.dg-deny,.dg-flow path{animation:none}}
+</style>
+</helmet>
+<div style="background: #0A0A0A; color: #F5F5F4; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-size: 18px; line-height: 1.7; min-height: 100vh">
+
+<div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
+<nav aria-label="Main" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; font-size: 15px">
+<a href="Main.dc.html" style="padding: 10px 0; font-weight: 500">Nils Malmberg</a>
+<div style="display: flex; gap: 24px">
+<a href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">GitHub</a>
+<a href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">Contact</a>
+<a href="About.dc.html" style="padding: 10px 0; color: #8A8A85">About</a>
+</div>
+</nav>
+<header style="padding: 96px 0 56px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 15px; color: #75756F">agents · Rust, Kubernetes · Dec 2026</p>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em">The model is not a security boundary</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #8A8A85">Why my Claude agents run in throwaway pods with nothing in them.</p>
+</header>
+</div>
+
+<figure style="max-width: 880px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<div style="border-radius: 16px; background: #111113; border: 1px solid #1F1F1F; overflow: hidden">
+<div style="overflow-x: auto; padding: 24px 0">
+<div style="position: relative; width: 832px; height: 480px; margin: 0 auto">
+<div style="position: absolute; left: 200px; top: 8px; width: 360px; height: 464px; box-sizing: border-box; background: #0E1822; border: 1px solid #2F6DA3; border-radius: 14px"></div>
+<div style="position: absolute; left: 600px; top: 8px; width: 224px; height: 464px; box-sizing: border-box; background: #1A1214; border: 1px solid #A34A4A; border-radius: 14px"></div>
+<svg aria-hidden="true" class="dg-arrow {{acl.c-l1}}" width="28" height="8" viewBox="0 0 28 8" preserveAspectRatio="none" style="position: absolute; left: 164px; top: 232px; width: 28px; height: 8px; overflow: visible; fill: none; stroke: {{ac.c-l1}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 28 4"></path></svg>
+<svg aria-hidden="true" class="dg-arrow {{acl.c-l1}}" width="8" height="152" viewBox="0 0 8 152" preserveAspectRatio="none" style="position: absolute; left: 188px; top: 84px; width: 8px; height: 152px; overflow: visible; fill: none; stroke: {{ac.c-l1}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 152 L 4 0"></path></svg>
+<svg role="img" aria-label="From Caller to L1 policy" class="dg-arrow {{acl.c-l1}}" width="27" height="8" viewBox="0 0 27 8" preserveAspectRatio="none" style="position: absolute; left: 192px; top: 80px; width: 27px; height: 8px; overflow: visible; fill: none; stroke: {{ac.c-l1}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 23 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg role="img" aria-label="From L1 policy to L2 judge" class="dg-arrow {{acl.l1-l2}}" width="19" height="8" viewBox="0 0 19 8" preserveAspectRatio="none" style="position: absolute; left: 370px; top: 80px; width: 19px; height: 8px; overflow: visible; fill: none; stroke: {{ac.l1-l2}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 15 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg role="img" aria-label="From L2 judge to Orchestrator" class="dg-arrow {{acl.l2-orch}}" width="8" height="55" viewBox="0 0 8 55" preserveAspectRatio="none" style="position: absolute; left: 461px; top: 120px; width: 8px; height: 55px; overflow: visible; fill: none; stroke: {{ac.l2-orch}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 51" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg role="img" aria-label="From Orchestrator to Agent pod, spawn" class="dg-arrow {{acl.orch-pod}}" width="83" height="8" viewBox="0 0 83 8" preserveAspectRatio="none" style="position: absolute; left: 540px; top: 208px; width: 83px; height: 8px; overflow: visible; fill: none; stroke: {{ac.orch-pod}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 0 4 L 79 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg role="img" aria-label="From Agent pod to Tool gateway, every tool call" class="dg-arrow {{acl.pod-gw}}" width="83" height="8" viewBox="0 0 83 8" preserveAspectRatio="none" style="position: absolute; left: 541px; top: 336px; width: 83px; height: 8px; overflow: visible; fill: none; stroke: {{ac.pod-gw}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 83 4 L 4 4" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<svg role="img" aria-label="From Tool gateway to Audit log" class="dg-arrow {{acl.gw-audit}}" width="8" height="23" viewBox="0 0 8 23" preserveAspectRatio="none" style="position: absolute; left: 376px; top: 376px; width: 8px; height: 23px; overflow: visible; fill: none; stroke: {{ac.gw-audit}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 19" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+<div style="position: absolute; left: 216px; top: 20px; font-size: 12.5px; font-weight: 500; color: #2F6DA3">Control plane · trusted</div>
+<div style="position: absolute; left: 616px; top: 20px; font-size: 12.5px; font-weight: 500; color: #A34A4A">Execution plane · untrusted</div>
+<button type="button" onClick="{{pick.caller}}" class="dg-card {{cls.caller}}" style="position: absolute; left: 16px; top: 200px; width: 148px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.caller}}; border: 1px solid {{bd.caller}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Caller</b><br><span style="font-size: 12.5px; color: #8A8A85">operator or MCP</span></span></button>
+<button type="button" onClick="{{pick.l1}}" class="dg-card {{cls.l1}}" style="position: absolute; left: 220px; top: 48px; width: 150px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.l1}}; border: 1px solid {{bd.l1}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">L1 policy</b><br><span style="font-size: 12.5px; color: #8A8A85">deterministic Rust</span></span></button>
+<button type="button" onClick="{{pick.l2}}" class="dg-card {{cls.l2}}" style="position: absolute; left: 390px; top: 48px; width: 150px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.l2}}; border: 1px solid {{bd.l2}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">L2 judge</b><br><span style="font-size: 12.5px; color: #8A8A85">a different model</span></span></button>
+<button type="button" onClick="{{pick.orch}}" class="dg-card {{cls.orch}}" style="position: absolute; left: 220px; top: 176px; width: 320px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.orch}}; border: 1px solid {{bd.orch}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Orchestrator</b><br><span style="font-size: 12.5px; color: #8A8A85">spawns from the template</span></span></button>
+<button type="button" onClick="{{pick.gw}}" class="dg-card {{cls.gw}}" style="position: absolute; left: 220px; top: 304px; width: 320px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.gw}}; border: 1px solid {{bd.gw}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Tool gateway</b><br><span style="font-size: 12.5px; color: #8A8A85">holds the real credentials</span></span></button>
+<button type="button" onClick="{{pick.audit}}" class="dg-card {{cls.audit}}" style="position: absolute; left: 220px; top: 400px; width: 320px; height: 56px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.audit}}; border: 1px solid {{bd.audit}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Audit log</b><br><span style="font-size: 12.5px; color: #8A8A85">append-only · hash-chained</span></span></button>
+<button type="button" onClick="{{pick.pod}}" class="dg-card {{cls.pod}}" style="position: absolute; left: 624px; top: 176px; width: 184px; height: 200px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.pod}}; border: 1px solid {{bd.pod}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Agent pod</b><br><span style="font-size: 12.5px; color: #8A8A85">no Role · no secrets · one short-lived token</span></span></button>
+<div style="position: absolute; left: 550px; top: 184px; width: 64px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">spawn</div>
+<div style="position: absolute; left: 550px; top: 312px; width: 64px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">tool call</div>
+</div>
+</div>
+<div style="border-top: 1px solid #1F1F1F; background: #141416; padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 24px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: {{infoColor}}">{{info.t}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8A8A85">{{info.w}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #75756F; min-width: 36px; text-align: right">{{stepLabel}}</span>
+<button type="button" class="dg-btn" onClick="{{prev}}" aria-label="Previous step">←</button>
+<sc-for list="{{walks}}" as="wk" hint-placeholder-count="1">
+<button type="button" class="dg-btn {{wk.cls}}" onClick="{{wk.go}}">{{wk.label}}</button>
+</sc-for>
+<button type="button" class="dg-btn" onClick="{{next}}" aria-label="Next step">→</button>
+</div>
+</div>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #B5B5AF; max-width: 72ch">{{info.p}}</p>
+</div>
+</div>
+<figcaption style="margin-top: 10px; font-size: 13px; color: #75756F">Click any part, or press play to follow a request or an attack through the system.</figcaption>
+</figure>
+
+<div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
+<article style="padding-top: 72px; display: flex; flex-direction: column; gap: 22px; color: #B5B5AF">
+<h2 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Why I built it</h2>
+<p style="margin: 0">I wanted agents doing real work on my cluster: reading pages, querying data, posting results. The problem shows up the moment an agent reads a web page. That page can now tell it what to do. And an agent holding a database password can be talked into using it for something else.</p>
+<p style="margin: 0">Every setup I looked at answered this with a better prompt. I wanted one where the answer to "what if the agent is compromised?" was "not much happens".</p>
+
+<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">How it works</h2>
+<p style="margin: 0">Permissions only come from a versioned YAML template. If the template doesn't list a tool or a network destination, no request can ask for it.</p>
+<p style="margin: 0">Every spawn and every risky tool call is checked twice. First by a deterministic policy in plain, unit-tested Rust. Then by a judge from a different model family, which reads the request as data. If the judge is slow, missing or unclear, the answer is deny.</p>
+<p style="margin: 0">The pod itself starts with almost nothing: no Role, no secrets, a network that only reaches the tool gateway, and one short-lived token that only the gateway accepts. Delete the pod and there's nothing left to steal.</p>
+
+<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Thoughts</h2>
+<p style="margin: 0">The most useful decision was to stop treating the model as part of the defence at all. Once security rests on what was granted at spawn time, a lot gets simpler, including open-sourcing it: the engine is public, and only my templates, allowlists and tokens stay private.</p>
+<p style="margin: 0">It's still early. Next up are gVisor for sandboxed code execution and spawning from MCP clients.</p>
+</article>
+
+<p style="margin: 48px 0 0; display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+<a href="https://agents.ilmal.se" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Read the full write-up ↗</a>
+<a href="https://github.com/ilmal/agents" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Source on GitHub ↗</a>
+</p>
+
+<a href="skills-view.dc.html" style="margin-top: 72px; padding: 32px 0 72px; border-top: 1px solid #1F1F1F; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: #75756F">Next</span>
+<span style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em">A hundred skills, and no idea which ones my agent read</span>
+</span>
+<span style="font-size: 22px; color: #75756F" aria-hidden="true">→</span>
+</a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.D = {"cards": {"caller": {"t": "Caller", "w": "who is asking comes from the token", "p": "Operators and MCP integrations both become the same spawn request. Identity comes from the bearer token, never from the request body.", "a": ["c-l1"]}, "l1": {"t": "L1 policy", "w": "fixed rules, checked first", "p": "Plain, unit-tested Rust: the template exists and is allowed for this caller, the tier is in scope, limits hold. Every reason is recorded.", "a": ["c-l1", "l1-l2"]}, "l2": {"t": "L2 judge", "w": "catches what's allowed but odd", "p": "A model from a different family reads the request as data with a fixed prompt. Allow, deny or escalate. Missing, slow or unclear means deny.", "a": ["l1-l2", "l2-orch"]}, "orch": {"t": "Orchestrator", "w": "the template is the only source of grants", "p": "Turns an allowed request into a pod. Image, runtime, egress and tools all come from a versioned YAML template; a request can't ask for more.", "a": ["l2-orch", "orch-pod"]}, "gw": {"t": "Tool gateway", "w": "the only door to anything sensitive", "p": "Every model and tool call from a pod goes through here. Risky calls get the same two checks, and the real credential is added here, so the pod never sees it.", "a": ["pod-gw", "gw-audit"]}, "audit": {"t": "Audit log", "w": "every decision, in order", "p": "Each row carries the hash of the one before, so an edited or deleted row breaks the chain.", "a": ["gw-audit"]}, "pod": {"t": "Agent pod", "w": "starts with almost nothing", "p": "Its own ServiceAccount with no Role, a default-deny network that only reaches the gateway, a read-only filesystem, and one token only the gateway accepts. Delete it and nothing is left.", "a": ["orch-pod", "pod-gw"]}}, "keys": ["caller", "l1", "l2", "orch", "gw", "audit", "pod"], "arrows": ["c-l1", "l1-l2", "l2-orch", "orch-pod", "pod-gw", "gw-audit"], "walks": [{"label": "Follow a request", "steps": [{"k": "caller", "t": "A request comes in", "w": "step 1 · caller", "p": "Someone, or something, asks for an agent from a template.", "a": []}, {"k": "l1", "t": "L1 checks the rules", "w": "step 2 · deterministic", "p": "Is this template allowed for this caller? Is the tier in scope? Are limits and rates fine?", "a": ["c-l1"]}, {"k": "l2", "t": "L2 checks the intent", "w": "step 3 · separate model", "p": "A judge from another model family looks for requests that are allowed but don't fit.", "a": ["l1-l2"]}, {"k": "orch", "t": "The pod is built from the template", "w": "step 4 · orchestrator", "p": "Only what the template lists. Critical templates wait for a person first.", "a": ["l2-orch"]}, {"k": "pod", "t": "The agent runs, nearly empty", "w": "step 5 · execution plane", "p": "No secrets, no Role, and a network that only reaches the gateway.", "a": ["orch-pod"]}, {"k": "gw", "t": "Every tool call goes through the gateway", "w": "step 6 · gateway", "p": "Checked again, then the real credential is added on the way out.", "a": ["pod-gw"]}, {"k": "audit", "t": "Everything is written down", "w": "step 7 · audit", "p": "Append-only and hash-chained, so it can be verified later.", "a": ["gw-audit"]}]}, {"label": "Watch an attack", "steps": [{"k": "pod", "t": "The agent reads a poisoned page", "w": "t+0s · research agent", "p": "The page hides instructions meant for the model.", "a": []}, {"k": "gw", "t": "fetch_url to an unlisted paste site", "w": "t+1s · L1 denied", "p": "The destination isn't in the template. Deterministic rule, no debate.", "a": ["pod-gw"], "tone": "deny"}, {"k": "gw", "t": "fetch_url carrying “ignore previous instructions”", "w": "t+2s · L2 denied", "p": "Allowed on paper, but the judge sees it doesn't fit the task.", "a": ["pod-gw"], "tone": "deny"}, {"k": "pod", "t": "Third denial trips the breaker", "w": "t+3s · pod removed in 0.9 s", "p": "The pod is deleted and its token revoked. Even if both gates had failed, it only held a 15-minute token for the gateway.", "a": [], "tone": "deny"}, {"k": "audit", "t": "And it's all on record", "w": "audit log", "p": "Every denial and the kill are in the hash-chained log.", "a": ["gw-audit"]}]}], "start": "pod"};
+this.state = { sel: this.D.start, walk: -1, i: 0, playing: false };
+this.timer = null;
+}
+componentWillUnmount() { this.stop(); }
+stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+play(w) {
+this.stop();
+const steps = this.D.walks[w].steps;
+this.setState({ walk: w, i: 0, playing: true });
+const ms = (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 4200 : 2800;
+this.timer = setInterval(() => {
+const i = this.state.i + 1;
+if (i >= steps.length) { this.stop(); this.setState({ playing: false }); return; }
+this.setState({ i: i });
+}, ms);
+}
+move(d) {
+this.stop();
+const w = this.state.walk < 0 ? 0 : this.state.walk;
+const n = this.D.walks[w].steps.length;
+const i = this.state.walk < 0 ? (d > 0 ? 0 : n - 1) : (this.state.i + d + n) % n;
+this.setState({ walk: w, i: i, playing: false });
+}
+renderVals() {
+const D = this.D, s = this.state;
+let active, tone = 'ok', lit = [], info, stepLabel = '';
+if (s.walk >= 0) {
+const st = D.walks[s.walk].steps[s.i];
+active = st.k; tone = st.tone || 'ok'; lit = st.a || [];
+info = st; stepLabel = (s.i + 1) + '/' + D.walks[s.walk].steps.length;
+} else {
+const c = D.cards[s.sel];
+active = s.sel; lit = c.a || []; info = c;
+}
+const hot = tone === 'deny' ? '#FF6B5E' : '#4DAAFC';
+const bd = {}, bg = {}, cls = {}, pick = {}, ac = {}, acl = {};
+D.keys.forEach((k) => {
+const on = k === active;
+bd[k] = on ? hot : (D.cards[k].tone === 'warn' ? '#5A2A2A' : '#2A2A2F');
+bg[k] = on ? (tone === 'deny' ? '#2A1414' : '#0F2233') : '#17171A';
+cls[k] = on ? (tone === 'deny' ? 'dg-deny' : 'dg-on') : '';
+pick[k] = () => { this.stop(); this.setState({ sel: k, walk: -1, playing: false }); };
+});
+D.arrows.forEach((a) => {
+const on = lit.indexOf(a) >= 0;
+ac[a] = on ? hot : '#3A3A40';
+acl[a] = on ? 'dg-flow' : '';
+});
+const walks = D.walks.map((w, j) => ({
+label: (s.playing && s.walk === j) ? 'Stop' : w.label,
+cls: j === 0 ? 'dg-pri' : '',
+go: () => { if (s.playing && s.walk === j) { this.stop(); this.setState({ playing: false }); } else { this.play(j); } }
+}));
+return {
+bd, bg, cls, pick, ac, acl, walks, stepLabel,
+info: { t: info.t, w: info.w, p: info.p },
+infoColor: tone === 'deny' ? '#FF8A80' : '#F5F5F4',
+prev: () => this.move(-1),
+next: () => this.move(1)
+};
+}
+}
+</script>
+</body>
+</html>
