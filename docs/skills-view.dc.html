@@ -5,6 +5,12 @@
 <title>A hundred skills, and no idea which ones my agent read — Nils Malmberg</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<meta name="description" content="skills-view's map: tasks as squares, knowledge as circles">
+<meta property="og:title" content="A hundred skills, and no idea which ones my agent read — Nils Malmberg">
+<meta property="og:description" content="skills-view's map: tasks as squares, knowledge as circles">
+<meta property="og:url" content="https://ilmal.se/skills-view.dc.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ilmal.se/assets/skills-view-map.webp">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0A0A0A">
@@ -39,17 +45,17 @@ a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
 
 <div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
 <nav aria-label="Main" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; font-size: 15px">
-<a href="Main.dc.html" style="padding: 10px 0; font-weight: 500">Nils Malmberg</a>
+<a data-eid="p1" href="Main.dc.html" style="padding: 10px 0; font-weight: 500">Nils Malmberg</a>
 <div style="display: flex; gap: 24px">
-<a href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">GitHub</a>
-<a href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">Contact</a>
-<a href="About.dc.html" style="padding: 10px 0; color: #8A8A85">About</a>
+<a data-eid="p2" href="https://github.com/ilmal" style="padding: 10px 0; color: #8A8A85">GitHub</a>
+<a data-eid="p3" href="mailto:nils@ilmal.se" style="padding: 10px 0; color: #8A8A85">Contact</a>
+<a data-eid="p4" href="About.dc.html" style="padding: 10px 0; color: #8A8A85">About</a>
 </div>
 </nav>
 <header style="padding: 96px 0 56px; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 15px; color: #75756F">skills-view · TypeScript · Dec 2026</p>
-<h1 style="margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em">A hundred skills, and no idea which ones my agent read</h1>
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #8A8A85">So I built a map of them: what's there, what it costs, and how agents actually use it.</p>
+<p data-eid="p5" style="margin: 0; font-size: 15px; color: #75756F">skills-view · TypeScript · Dec 2026</p>
+<h1 data-eid="p6" style="margin: 0; font-size: clamp(36px, 5vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em">A hundred skills, and no idea which ones my agent read</h1>
+<p data-eid="p7" style="margin: 0; font-size: 20px; line-height: 1.55; color: #8A8A85">So I built a map of them: what's there, what it costs, and how agents actually use it.</p>
 </header>
 </div>
 
@@ -72,13 +78,13 @@ a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
 <svg role="img" aria-label="From Trace to skills-view" class="dg-arrow {{acl.trace-view}}" width="8" height="83" viewBox="0 0 8 83" preserveAspectRatio="none" style="position: absolute; left: 744px; top: 246px; width: 8px; height: 83px; overflow: visible; fill: none; stroke: {{ac.trace-view}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-12" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 79" marker-end="url(#dc-arrow-head-filled-12)"></path></svg>
 <svg aria-hidden="true" class="dg-arrow {{acl.view-folder}}" width="589" height="8" viewBox="0 0 589 8" preserveAspectRatio="none" style="position: absolute; left: 91px; top: 362px; width: 589px; height: 8px; overflow: visible; fill: none; stroke: {{ac.view-folder}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 589 4 L 0 4"></path></svg>
 <svg role="img" aria-label="From skills-view back to Skills folder, fixing descriptions" class="dg-arrow {{acl.view-folder}}" width="8" height="119" viewBox="0 0 8 119" preserveAspectRatio="none" style="position: absolute; left: 87px; top: 247px; width: 8px; height: 119px; overflow: visible; fill: none; stroke: {{ac.view-folder}}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-13" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#3A3A40" stroke="none" style="stroke: none; fill: #3A3A40; fill: context-stroke"/></marker></defs><path d="M 4 119 L 4 4" marker-end="url(#dc-arrow-head-filled-13)"></path></svg>
-<button type="button" onClick="{{pick.folder}}" class="dg-card {{cls.folder}}" style="position: absolute; left: 16px; top: 174px; width: 150px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.folder}}; border: 1px solid {{bd.folder}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Skills folder</b><br><span style="font-size: 12.5px; color: #8A8A85">100+ entries</span></span></button>
-<button type="button" onClick="{{pick.listing}}" class="dg-card {{cls.listing}}" style="position: absolute; left: 232px; top: 72px; width: 220px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.listing}}; border: 1px solid {{bd.listing}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Always-on listing</b><br><span style="font-size: 12.5px; color: #8A8A85">every session pays for it</span></span></button>
-<button type="button" onClick="{{pick.library}}" class="dg-card {{cls.library}}" style="position: absolute; left: 232px; top: 276px; width: 220px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.library}}; border: 1px solid {{bd.library}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Library tier</b><br><span style="font-size: 12.5px; color: #8A8A85">free until a step reads it</span></span></button>
-<button type="button" onClick="{{pick.session}}" class="dg-card {{cls.session}}" style="position: absolute; left: 508px; top: 174px; width: 136px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.session}}; border: 1px solid {{bd.session}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Session</b><br><span style="font-size: 12.5px; color: #8A8A85">Claude Code</span></span></button>
-<button type="button" onClick="{{pick.trace}}" class="dg-card {{cls.trace}}" style="position: absolute; left: 680px; top: 174px; width: 136px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.trace}}; border: 1px solid {{bd.trace}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">Trace</b><br><span style="font-size: 12.5px; color: #8A8A85">every call and read</span></span></button>
-<button type="button" onClick="{{pick.view}}" class="dg-card {{cls.view}}" style="position: absolute; left: 680px; top: 330px; width: 136px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.view}}; border: 1px solid {{bd.view}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b style="font-size: 15px; font-weight: 600">skills-view</b><br><span style="font-size: 12.5px; color: #8A8A85">map · traces · context</span></span></button>
-<div style="position: absolute; left: 310px; top: 378px; width: 140px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">fix descriptions</div>
+<button type="button" onClick="{{pick.folder}}" class="dg-card {{cls.folder}}" style="position: absolute; left: 16px; top: 174px; width: 150px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.folder}}; border: 1px solid {{bd.folder}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p8" style="font-size: 15px; font-weight: 600">Skills folder</b><br><span data-eid="p9" style="font-size: 12.5px; color: #8A8A85">100+ entries</span></span></button>
+<button type="button" onClick="{{pick.listing}}" class="dg-card {{cls.listing}}" style="position: absolute; left: 232px; top: 72px; width: 220px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.listing}}; border: 1px solid {{bd.listing}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p10" style="font-size: 15px; font-weight: 600">Always-on listing</b><br><span data-eid="p11" style="font-size: 12.5px; color: #8A8A85">every session pays for it</span></span></button>
+<button type="button" onClick="{{pick.library}}" class="dg-card {{cls.library}}" style="position: absolute; left: 232px; top: 276px; width: 220px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.library}}; border: 1px solid {{bd.library}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p12" style="font-size: 15px; font-weight: 600">Library tier</b><br><span data-eid="p13" style="font-size: 12.5px; color: #8A8A85">free until a step reads it</span></span></button>
+<button type="button" onClick="{{pick.session}}" class="dg-card {{cls.session}}" style="position: absolute; left: 508px; top: 174px; width: 136px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.session}}; border: 1px solid {{bd.session}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p14" style="font-size: 15px; font-weight: 600">Session</b><br><span data-eid="p15" style="font-size: 12.5px; color: #8A8A85">Claude Code</span></span></button>
+<button type="button" onClick="{{pick.trace}}" class="dg-card {{cls.trace}}" style="position: absolute; left: 680px; top: 174px; width: 136px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.trace}}; border: 1px solid {{bd.trace}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p16" style="font-size: 15px; font-weight: 600">Trace</b><br><span data-eid="p17" style="font-size: 12.5px; color: #8A8A85">every call and read</span></span></button>
+<button type="button" onClick="{{pick.view}}" class="dg-card {{cls.view}}" style="position: absolute; left: 680px; top: 330px; width: 136px; height: 72px; box-sizing: border-box; padding: 8px 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: {{bg.view}}; border: 1px solid {{bd.view}}; border-radius: 10px; color: #F5F5F4; font-family: inherit; line-height: 1.35; cursor: pointer"><span><b data-eid="p18" style="font-size: 15px; font-weight: 600">skills-view</b><br><span data-eid="p19" style="font-size: 12.5px; color: #8A8A85">map · traces · context</span></span></button>
+<div data-eid="p20" style="position: absolute; left: 310px; top: 378px; width: 140px; text-align: center; font-size: 12.5px; line-height: 16px; color: #75756F">fix descriptions</div>
 </div>
 </div>
 <div style="border-top: 1px solid #1F1F1F; background: #141416; padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 10px">
@@ -89,50 +95,50 @@ a{color:#F5F5F4;text-decoration:none}a:hover{color:#FFFFFF}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #75756F; min-width: 36px; text-align: right">{{stepLabel}}</span>
-<button type="button" class="dg-btn" onClick="{{prev}}" aria-label="Previous step">←</button>
+<button data-eid="p21" type="button" class="dg-btn" onClick="{{prev}}" aria-label="Previous step">←</button>
 <sc-for list="{{walks}}" as="wk" hint-placeholder-count="1">
 <button type="button" class="dg-btn {{wk.cls}}" onClick="{{wk.go}}">{{wk.label}}</button>
 </sc-for>
-<button type="button" class="dg-btn" onClick="{{next}}" aria-label="Next step">→</button>
+<button data-eid="p22" type="button" class="dg-btn" onClick="{{next}}" aria-label="Next step">→</button>
 </div>
 </div>
 <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #B5B5AF; max-width: 72ch">{{info.p}}</p>
 </div>
 </div>
-<figcaption style="margin-top: 10px; font-size: 13px; color: #75756F">Click a part, or press play to follow one session from folder to fix.</figcaption>
+<figcaption data-eid="p23" style="margin-top: 10px; font-size: 13px; color: #75756F">Click a part, or press play to follow one session from folder to fix.</figcaption>
 </figure>
 
 <div style="max-width: 680px; margin: 0 auto; padding: 0 24px">
 <article style="padding-top: 72px; display: flex; flex-direction: column; gap: 22px; color: #B5B5AF">
-<h2 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Why I built it</h2>
-<p style="margin: 0">My Claude Code skills folder grew past a hundred entries. I had no idea which ones the agent actually opened, how much context they were eating, or why it sometimes went off in the wrong direction. I was tuning something I couldn't see.</p>
+<h2 data-eid="p24" style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Why I built it</h2>
+<p data-eid="p25" style="margin: 0">My Claude Code skills folder grew past a hundred entries. I had no idea which ones the agent actually opened, how much context they were eating, or why it sometimes went off in the wrong direction. I was tuning something I couldn't see.</p>
 
-<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">What I found</h2>
-<p style="margin: 0">Most of my "skills" weren't tasks at all. They were runbooks, gotchas, guides, maps of systems, reference material: knowledge the agent should read, not run. Tagging each one with a kind changed how I organised the whole folder.</p>
-<p style="margin: 0">The other surprise was cost. Every always-on skill's description is loaded into every session, inside a budget of about 1% of the context window. Go over it and descriptions are dropped silently. I had no idea which of mine were at risk.</p>
+<h2 data-eid="p26" style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">What I found</h2>
+<p data-eid="p27" style="margin: 0">Most of my "skills" weren't tasks at all. They were runbooks, gotchas, guides, maps of systems, reference material: knowledge the agent should read, not run. Tagging each one with a kind changed how I organised the whole folder.</p>
+<p data-eid="p28" style="margin: 0">The other surprise was cost. Every always-on skill's description is loaded into every session, inside a budget of about 1% of the context window. Go over it and descriptions are dropped silently. I had no idea which of mine were at risk.</p>
 
-<h2 style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">How it works</h2>
-<p style="margin: 0">A small server reads the skills folder and serves it to a static page with four views: a map, traces, context cost, and an inventory. Traces are rebuilt from real session transcripts: every skill call and file read, in order, subagents included, with nothing inferred.</p>
+<h2 data-eid="p29" style="margin: 24px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">How it works</h2>
+<p data-eid="p30" style="margin: 0">A small server reads the skills folder and serves it to a static page with four views: a map, traces, context cost, and an inventory. Traces are rebuilt from real session transcripts: every skill call and file read, in order, subagents included, with nothing inferred.</p>
 </article>
 
-<figure style="margin: 56px 0 0"><img src="assets/skills-view-map.webp" alt="skills-view's map: tasks as squares, knowledge as circles, grouped by kind" style="display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #1F1F1F"><figcaption style="margin-top: 10px; font-size: 13px; color: #75756F">The real thing: the map view.</figcaption></figure>
+<figure style="margin: 56px 0 0"><img data-eid="i1" src="assets/skills-view-map.webp" alt="skills-view's map: tasks as squares, knowledge as circles, grouped by kind" style="display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #1F1F1F"><figcaption data-eid="p31" style="margin-top: 10px; font-size: 13px; color: #75756F">The real thing: the map view.</figcaption></figure>
 
 <article style="padding-top: 56px; display: flex; flex-direction: column; gap: 22px; color: #B5B5AF">
-<h2 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Thoughts</h2>
-<p style="margin: 0">I shortened almost every description, since they're paid for in every session, and moved the detail into reference files that load only when a step needs them. The best moment was a trace that showed exactly which description kept pulling the agent into the wrong runbook. A one-line fix I'd never have found by guessing.</p>
+<h2 data-eid="p32" style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: #F5F5F4">Thoughts</h2>
+<p data-eid="p33" style="margin: 0">I shortened almost every description, since they're paid for in every session, and moved the detail into reference files that load only when a step needs them. The best moment was a trace that showed exactly which description kept pulling the agent into the wrong runbook. A one-line fix I'd never have found by guessing.</p>
 </article>
 
 <p style="margin: 48px 0 0; display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
-<a href="https://skills-view.ilmal.se" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Try the live demo ↗</a>
-<a href="https://github.com/ilmal/skills-view" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Source on GitHub ↗</a>
+<a data-eid="p34" href="https://skills-view.ilmal.se" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Try the live demo ↗</a>
+<a data-eid="p35" href="https://github.com/ilmal/skills-view" style="padding: 10px 0; text-decoration: underline; text-decoration-color: #3A3A38; text-underline-offset: 4px">Source on GitHub ↗</a>
 </p>
 
 <a href="rep.dc.html" style="margin-top: 72px; padding: 32px 0 72px; border-top: 1px solid #1F1F1F; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
 <span style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 14px; color: #75756F">Next</span>
-<span style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em">A gym tracker that asks one question</span>
+<span data-eid="p36" style="font-size: 14px; color: #75756F">Next</span>
+<span data-eid="p37" style="font-size: 20px; font-weight: 500; letter-spacing: -0.015em">A gym tracker that asks one question</span>
 </span>
-<span style="font-size: 22px; color: #75756F" aria-hidden="true">→</span>
+<span data-eid="p38" style="font-size: 22px; color: #75756F" aria-hidden="true">→</span>
 </a>
 </div>
 
